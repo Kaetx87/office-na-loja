@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Office na loja</title>
+<meta name="theme-color" content="#111111">
+<meta name="description" content="Curso de Excel, Word e e-mail para assistente administrativo de loja, com aulas, perguntas e anotações.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Office na loja">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1a1a19);--ink:light-dark(#111111,#f1f1ee);--soft:light-dark(#555552,#b4b4ae);--plane:light-dark(#d8d8d4,#2a2a28);--plane2:light-dark(#efefec,#222221);--line:light-dark(#c4c4bf,#3a3a37);--y:#ffe600;--ok:light-dark(#0f6b3a,#6fd39b);--bad:light-dark(#b3261e,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 system-ui,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(22px,3.5vw,48px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--ink);color:var(--bg)}
+header .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05;margin:0;font-weight:800;letter-spacing:-.02em}
+header p{margin:6px 0 0;opacity:.75;max-width:52ch}
+nav{position:sticky;top:0;z-index:5;background:var(--plane);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:4px;overflow-x:auto;padding:6px max(5vw,16px)}
+nav a{flex:none;color:var(--ink);text-decoration:none;font-weight:700;padding:11px 16px;border-radius:8px;min-height:44px}
+nav a[aria-current=page]{background:var(--bg)}
+h2{font-size:clamp(26px,3.4vw,36px);line-height:1.1;margin:0 0 14px;font-weight:800;letter-spacing:-.01em}
+h3{font-size:20px;line-height:1.2;margin:0 0 8px}
+p{margin:0 0 12px}
+.soft{color:var(--soft)}
+button,.btn{font:inherit;font-weight:700;border:2px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:10px;padding:10px 18px;min-height:44px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+button.pri,.btn.pri{background:var(--ink);color:var(--bg)}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+input,textarea,select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:10px 12px;width:100%;min-height:44px}
+textarea{min-height:120px;resize:vertical}
+label{font-weight:700;display:block;margin:0 0 6px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr))}
+.hero{display:grid;gap:24px;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:stretch}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+.now{background:var(--y);color:#111;border-radius:16px;padding:clamp(18px,3vw,30px);display:flex;flex-direction:column;gap:10px}
+.now .btn{border-color:#111;background:#111;color:#ffe600;align-self:flex-start}
+.now small{font-weight:700}
+.big{font-size:clamp(44px,7vw,76px);font-weight:800;line-height:1}
+.meter{height:14px;background:var(--plane);border-radius:99px;overflow:hidden;margin:10px 0 6px}
+.meter i{display:block;height:100%;background:var(--ink)}
+.stats{background:var(--plane2);border-radius:16px;padding:clamp(18px,3vw,30px)}
+.mods{display:grid;gap:10px;margin-top:14px}
+.mrow{display:grid;grid-template-columns:9em minmax(0,1fr) 3.2em;gap:10px;align-items:center;font-size:15px}
+.mrow .meter{margin:0;height:10px}
+.plane{background:var(--plane2)}
+.weeks{display:grid;gap:10px}
+.wk{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start;padding:16px;border-radius:14px;background:var(--bg);border:1px solid var(--line)}
+.wk.cur{border:2px solid var(--ink)}
+.wk input{width:28px;height:28px;min-height:0;margin:8px;accent-color:#111}
+.wk h3{margin:0 0 4px;font-size:18px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{font-size:14px;font-weight:700;padding:6px 10px;border-radius:99px;background:var(--plane);color:var(--ink);text-decoration:none}
+.chip.done{background:var(--ink);color:var(--bg)}
+.job{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));margin:0;padding:0;list-style:none}
+.job li{padding:14px 16px;border-radius:12px;background:var(--plane2)}
+.job b{display:block}
+.mhead{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;justify-content:space-between;margin:28px 0 10px;border-bottom:2px solid var(--ink);padding-bottom:6px}
+.mhead:first-of-type{margin-top:0}
+.mhead h3{margin:0;font-size:22px}
+.card{display:flex;flex-direction:column;gap:6px;padding:16px;border-radius:14px;background:var(--plane2);color:var(--ink);text-decoration:none;min-height:110px}
+.card:hover{background:var(--plane)}
+.card .tag{font-size:14px;font-weight:700;color:var(--soft)}
+.card .tag.ok{color:var(--ok)}
+.lesson{max-width:760px}
+.crumb{font-weight:700;color:var(--soft);text-decoration:none;display:inline-block;margin-bottom:10px;min-height:44px;padding-top:10px}
+.ex p,.ex li{max-width:68ch}
+.ex ul,.ex ol{padding-left:1.3em;margin:0 0 12px}
+.ex code,.kbd{font-family:ui-monospace,Consolas,monospace;font-size:.92em;background:var(--plane);padding:1px 6px;border-radius:5px;overflow-wrap:anywhere}
+.steps{counter-reset:s;list-style:none;padding:0;margin:8px 0 18px;display:grid;gap:8px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:start}
+.steps li::before{content:counter(s);width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:800;font-size:14px}
+.loja{background:var(--plane);border-radius:14px;padding:16px 18px;margin:18px 0}
+.loja h3{font-size:17px;margin-bottom:6px}
+.sheet{overflow-x:auto;margin:10px 0 14px}
+.sheet table{border-collapse:collapse;font-size:14px;font-family:ui-monospace,Consolas,monospace;background:var(--bg)}
+.sheet th,.sheet td{border:1px solid var(--line);padding:5px 10px;text-align:left;white-space:nowrap}
+.sheet th{background:var(--plane2);font-weight:700;color:var(--soft)}
+.quiz{border:2px solid var(--ink);border-radius:16px;padding:clamp(16px,3vw,26px);margin-top:22px}
+.qn{font-weight:700;color:var(--soft);font-size:14px}
+.q{font-size:19px;font-weight:700;margin:6px 0 14px;line-height:1.35}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;justify-content:flex-start;border:2px solid var(--line);font-weight:500;width:100%}
+.opt:hover:not(:disabled){border-color:var(--ink)}
+.opt:disabled{cursor:default}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--bg))}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--bg))}
+.fb{margin-top:14px;padding:12px 14px;border-radius:10px;background:var(--plane2)}
+.fb b.ok{color:var(--ok)}.fb b.no{color:var(--bad)}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;align-items:center}
+.result{font-size:clamp(36px,6vw,56px);font-weight:800;line-height:1}
+.keys{display:grid;gap:22px;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))}
+.keys table{width:100%;border-collapse:collapse}
+.keys td{padding:8px 4px;border-bottom:1px solid var(--line);vertical-align:top}
+.keys td:first-child{width:42%;white-space:nowrap}
+.note-form{display:grid;gap:12px;background:var(--plane2);border-radius:16px;padding:clamp(16px,3vw,24px)}
+.two{display:grid;gap:12px;grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+@media(max-width:560px){.two{grid-template-columns:minmax(0,1fr)}}
+.notes{display:grid;gap:12px;margin-top:16px}
+.note{border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.note h3{font-size:18px;margin:0 0 2px}
+.note .meta{font-size:14px;color:var(--soft);margin-bottom:8px}
+.note .body{white-space:pre-wrap;overflow-wrap:anywhere}
+.note .row{margin-top:10px}
+.note .row button{min-height:40px;padding:6px 14px;font-size:15px}
+.empty{padding:28px;border:2px dashed var(--line);border-radius:14px;text-align:center;color:var(--soft)}
+.status{font-size:14px;opacity:.75}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 12px 10px 18px;border-radius:12px;display:flex;gap:12px;align-items:center;z-index:9;max-width:calc(100% - 32px)}
+.toast button{border-color:var(--bg);background:var(--ink);color:var(--bg);min-height:40px;padding:6px 12px}
+[hidden]{display:none!important}
+.hside{display:flex;flex-direction:column;gap:8px;align-items:flex-start;max-width:34ch}
+.inst{background:var(--y);color:#111;border-color:var(--y)}
+.bk{margin-top:28px;padding:clamp(16px,3vw,24px);border-radius:16px;border:2px solid var(--ink)}
+.bk h3{font-size:20px}
+.filebtn{position:relative;overflow:hidden}
+.filebtn input{position:absolute;inset:0;opacity:0;cursor:pointer;min-height:0}
+footer{background:var(--plane);font-size:14px;color:var(--soft)}
+@media(prefers-reduced-motion:no-preference){.meter i{transition:width .4s}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <div><h1>Office na loja</h1><p>Excel, Word e e-mail para quem vai ser assistente administrativo de loja. Leia a explicação, faça o teste, siga o plano de 12 semanas.</p></div>
+  <div class="hside"><span class="status" id="st">Salvo neste aparelho</span><button type="button" id="inst" class="inst" hidden>Instalar app</button><span class="status" id="ioshint" hidden>No iPhone: toque em Compartilhar e depois em Adicionar à Tela de Início.</span></div>
+</div></header>
+<nav aria-label="Seções"><div class="wrap">
+  <a href="#plano" data-v="plano">Plano</a>
+  <a href="#aulas" data-v="aulas">Aulas</a>
+  <a href="#simulado" data-v="simulado">Simulado</a>
+  <a href="#atalhos" data-v="atalhos">Atalhos</a>
+  <a href="#notas" data-v="notas">Minhas anotações</a>
+</div></nav>
+<main id="app"></main>
+<footer class="band"><div class="wrap">Os nomes de menus seguem o Office em português (Microsoft 365). Versões antigas podem ter nomes um pouco diferentes. Cada loja tem seu jeito: anote aqui o que a sua usa. Funciona sem internet depois de aberto uma vez.</div></footer>
+<div class="toast" id="toast" hidden><span id="tmsg"></span><button id="tundo" type="button">Desfazer</button></div>
+
+<script>
+{
+const MODS=[
+ {id:"comp",n:"Computador e arquivos"},
+ {id:"xl",n:"Excel"},
+ {id:"wd",n:"Word"},
+ {id:"ol",n:"E-mail (Outlook)"},
+ {id:"pp",n:"PowerPoint e Teams"},
+ {id:"rot",n:"Rotinas da loja"}
+];
+const S=(h,rows)=>'<div class="sheet"><table><tr><th></th>'+h.map(x=>'<th>'+x+'</th>').join('')+'</tr>'+rows.map((r,i)=>'<tr><th>'+(i+1)+'</th>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</table></div>';
+const L=[
+{id:"comp1",m:"comp",t:"O que a função faz e onde o Office entra",min:8,
+ex:`<p>O assistente administrativo de loja cuida do "bastidor": tudo que faz a loja funcionar fora do balcão. Quase tudo isso passa por três programas.</p>
+<ul><li><b>Excel</b> (planilhas): é o que você mais vai usar. Estoque, vendas, caixa, contas a pagar, escala de funcionários.</li>
+<li><b>Word</b> (textos): comunicados, avisos, declarações, cartas para fornecedores.</li>
+<li><b>Outlook ou outro e-mail</b>: falar com fornecedores, contabilidade, gerente, mandar relatórios.</li></ul>
+<p>PowerPoint e Teams aparecem menos, mas é bom saber o básico. Muitas lojas também têm um <b>sistema próprio</b> (chamado ERP ou PDV) onde ficam vendas e notas. Você costuma tirar relatórios desse sistema e organizar no Excel.</p>`,
+st:["Na primeira semana, pergunte ao gerente quais planilhas já existem e onde ficam salvas.","Pergunte qual sistema de vendas a loja usa e quais relatórios você vai tirar dele.","Anote tudo na aba Minhas anotações deste app."],
+loja:"Uma manhã comum: conferir o fechamento de caixa de ontem no Excel, lançar uma nota fiscal que chegou, responder e-mail do fornecedor e imprimir um aviso de horário de feriado feito no Word.",
+q:[{p:"Qual programa um assistente administrativo de loja costuma usar mais?",o:["PowerPoint","Excel","Paint","Bloco de notas"],c:1,e:"Estoque, caixa, vendas e contas ficam quase sempre em planilhas de Excel."},
+{p:"Para escrever um comunicado de horário de feriado para colar na vitrine, o mais adequado é:",o:["Excel","Word","Outlook","Calculadora"],c:1,e:"Word é o programa de textos: dá para formatar, colocar logo e imprimir."},
+{p:"O que é o ERP ou PDV da loja?",o:["Um tipo de impressora","O sistema onde ficam vendas, estoque e notas","Um atalho do Excel","Uma pasta do Windows"],c:1,e:"É o sistema de gestão da loja. Você tira relatórios dele e muitas vezes organiza esses dados no Excel."}]},
+{id:"comp2",m:"comp",t:"Pastas, arquivos e onde salvar",min:10,
+ex:`<p>Arquivo é cada documento (uma planilha, um texto). Pasta é a "gaveta" onde você guarda arquivos. O programa para ver pastas é o <b>Explorador de Arquivos</b> (atalho <span class="kbd">Windows + E</span>).</p>
+<p>Três hábitos evitam perder trabalho:</p>
+<ul><li><b>Nome que explica o arquivo</b>, com data no formato ano-mês: <code>Estoque 2027-01.xlsx</code>, <code>Caixa 2027-01-15.xlsx</code>. Assim a lista fica em ordem sozinha.</li>
+<li><b>Salvar sempre no mesmo lugar</b>, de preferência na pasta da loja na rede, OneDrive ou Google Drive, e não na Área de Trabalho do computador.</li>
+<li><b>Salvar com frequência</b>: <span class="kbd">Ctrl + B</span> no Office em português (no Office em inglês é <span class="kbd">Ctrl + S</span>).</li></ul>
+<p>A terminação do nome mostra o tipo: <code>.xlsx</code> é Excel, <code>.docx</code> é Word, <code>.pdf</code> é documento pronto para enviar ou imprimir, que ninguém edita sem querer.</p>`,
+st:["Abra o Explorador (Windows + E).","Entre na pasta da loja ou em Documentos.","Clique com o botão direito em um espaço vazio, escolha Novo e depois Pasta.","Dê um nome claro, como Estoque, Caixa, Notas fiscais.","Para renomear um arquivo, clique nele e aperte F2."],
+loja:"Uma estrutura simples: Loja > Caixa > 2027 > Caixa 2027-01-15.xlsx. Quando o gerente pedir o caixa do dia 15, você acha em segundos.",
+q:[{p:"Qual o melhor nome para a planilha de estoque de janeiro de 2027?",o:["planilha nova (3).xlsx","Estoque 2027-01.xlsx","aaa.xlsx","Documento1.xlsx"],c:1,e:"Nome com o assunto e a data no formato ano-mês fica claro e se organiza em ordem sozinho."},
+{p:"Um arquivo terminado em .pdf serve principalmente para:",o:["Fazer contas","Enviar ou imprimir um documento pronto","Editar fórmulas","Guardar fotos"],c:1,e:"PDF mantém a aparência igual em qualquer computador e é difícil de alterar sem querer."},
+{p:"Qual atalho abre o Explorador de Arquivos?",o:["Ctrl + E","Windows + E","Alt + F4","Ctrl + P"],c:1,e:"Windows + E abre o Explorador. Alt + F4 fecha a janela, cuidado."}]},
+{id:"comp3",m:"comp",t:"Atalhos que salvam o dia",min:8,
+ex:`<p>Atalho é apertar teclas juntas em vez de procurar no menu. Segure a primeira e toque a segunda.</p>
+<ul><li><span class="kbd">Ctrl + C</span> copiar, <span class="kbd">Ctrl + V</span> colar, <span class="kbd">Ctrl + X</span> recortar.</li>
+<li><span class="kbd">Ctrl + Z</span> desfazer. Errou? Aperte. É o atalho mais importante.</li>
+<li><span class="kbd">Alt + Tab</span> trocar de janela.</li>
+<li><span class="kbd">Windows + Shift + S</span> tirar print de um pedaço da tela (para mandar um erro ao suporte, por exemplo).</li>
+<li><span class="kbd">Windows + L</span> bloquear o computador quando sair da mesa.</li></ul>
+<p><b>Atenção ao idioma:</b> no Office em português, <span class="kbd">Ctrl + B</span> salva e <span class="kbd">Ctrl + N</span> deixa em negrito. No Office em inglês é o contrário do que muita gente espera: <span class="kbd">Ctrl + S</span> salva e <span class="kbd">Ctrl + B</span> é negrito. Confira qual é o do seu computador.</p>`,
+st:["Selecione um texto qualquer.","Aperte Ctrl + C para copiar.","Clique onde quer colar e aperte Ctrl + V.","Aperte Ctrl + Z e veja o texto colado sumir."],
+loja:"Sair para o almoço sem bloquear o computador deixa planilhas de caixa abertas para qualquer um. Windows + L resolve em um segundo.",
+q:[{p:"Você apagou uma linha da planilha sem querer. O que faz primeiro?",o:["Fecha sem salvar","Ctrl + Z","Desliga o computador","Ctrl + P"],c:1,e:"Ctrl + Z desfaz a última ação. Dá para apertar várias vezes."},
+{p:"No Office em português, qual atalho salva o arquivo?",o:["Ctrl + S","Ctrl + B","Ctrl + N","Ctrl + Z"],c:1,e:"No Office em português, Ctrl + B é Salvar. Ctrl + S é sublinhado. No Office em inglês, Ctrl + S salva."},
+{p:"Vai sair da mesa por 10 minutos. O que fazer?",o:["Nada","Desligar o monitor","Windows + L para bloquear","Fechar todos os programas"],c:2,e:"Windows + L bloqueia na hora e mantém tudo aberto para quando voltar."}]},
+{id:"xl1",m:"xl",t:"Conhecendo a planilha",min:10,
+ex:`<p>A planilha é uma grade. As <b>colunas</b> têm letras (A, B, C…) e as <b>linhas</b> têm números (1, 2, 3…). Cada quadradinho é uma <b>célula</b>, e o nome dela é letra + número: <code>B3</code> é a coluna B, linha 3.</p>
+${S(["A","B","C"],[["Produto","Qtd","Preço"],["Camiseta P","12","R$ 39,90"],["Calça 40","5","R$ 129,90"]])}
+<p>Aqui, <code>B3</code> é o 5 (quantidade da calça). Outras partes da tela:</p>
+<ul><li><b>Barra de fórmulas</b>: a faixa em cima da grade, mostra o que está "de verdade" na célula.</li>
+<li><b>Abas</b> embaixo (Planilha1, Planilha2): um mesmo arquivo pode ter várias folhas, como Janeiro, Fevereiro.</li>
+<li><b>Faixa de opções</b> lá em cima: Página Inicial, Inserir, Fórmulas, Dados, Exibir.</li></ul>`,
+st:["Clique em uma célula e digite. Aperte Enter para descer ou Tab para ir à direita.","Para corrigir, clique na célula e aperte F2 (edita sem apagar tudo).","Clique duas vezes no nome da aba embaixo para renomear.","Clique no + ao lado das abas para criar outra folha."],
+loja:"Um arquivo Vendas 2027.xlsx com uma aba por mês: Jan, Fev, Mar. Tudo do ano no mesmo lugar.",
+q:[{p:"Na tabela de exemplo, o que está na célula C2?",o:["Camiseta P","12","R$ 39,90","Preço"],c:2,e:"Coluna C (Preço), linha 2 (Camiseta P): R$ 39,90."},
+{p:"Para corrigir só uma parte do texto de uma célula, sem apagar tudo:",o:["Digitar por cima","Apertar F2","Apertar Delete","Apertar F12"],c:1,e:"F2 entra no modo de edição da célula. Digitar por cima substitui tudo."},
+{p:"As abas embaixo da planilha servem para:",o:["Mudar a cor","Ter várias folhas no mesmo arquivo","Imprimir","Fechar o Excel"],c:1,e:"Cada aba é uma folha diferente dentro do mesmo arquivo."}]},
+{id:"xl2",m:"xl",t:"Digitar e deixar a planilha bonita",min:12,
+ex:`<p>Planilha bagunçada gera erro. Formatar não é só beleza: mostra o que cada número é.</p>
+<ul><li><b>Moeda</b>: selecione os valores, Página Inicial e clique no ícone de cifrão (ou escolha Moeda na lista Geral). Digite só o número, <code>39,9</code>, e o Excel mostra <code>R$ 39,90</code>.</li>
+<li><b>Data</b>: digite <code>15/01/2027</code>. Data atual: <span class="kbd">Ctrl + ;</span></li>
+<li><b>Largura da coluna</b>: clique duas vezes na divisória entre as letras das colunas e ela se ajusta ao conteúdo. Se aparecer <code>#####</code>, é só a coluna estreita.</li>
+<li><b>Bordas</b>: Página Inicial, ícone de bordas, Todas as Bordas.</li>
+<li><b>Cabeçalho</b>: primeira linha em negrito com fundo colorido.</li></ul>
+<p>Regra de ouro: <b>uma informação por célula</b>. Não escreva "12 unidades" na célula, escreva só <code>12</code> na coluna Qtd. Texto junto do número impede o Excel de fazer conta.</p>`,
+st:["Digite um cabeçalho na linha 1: Produto, Qtd, Preço.","Selecione a linha 1 e aplique negrito e uma cor de preenchimento.","Selecione a coluna de preço e aplique formato Moeda.","Clique duas vezes nas divisórias das colunas para ajustar a largura.","Selecione tudo e aplique Todas as Bordas."],
+loja:"Uma lista de produtos com Código, Produto, Qtd, Custo e Preço de venda, com cabeçalho destacado e valores em R$, fica fácil de ler para qualquer pessoa da loja.",
+q:[{p:"Uma célula mostra #####. O que costuma ser?",o:["Vírus","Fórmula errada","Coluna estreita demais para o número","Arquivo corrompido"],c:2,e:"Alargue a coluna (duplo clique na divisória) e o número aparece."},
+{p:"Qual o jeito certo de lançar a quantidade?",o:["12 unidades","12","doze","12un"],c:1,e:"Só o número. Assim o Excel consegue somar e calcular."},
+{p:"Qual atalho insere a data de hoje numa célula?",o:["Ctrl + D","Ctrl + ;","Ctrl + H","F5"],c:1,e:"Ctrl + ; (ponto e vírgula) coloca a data atual."}]},
+{id:"xl3",m:"xl",t:"Primeiras fórmulas: somar, média, maior e menor",min:15,
+ex:`<p>Toda fórmula começa com <code>=</code>. Depois você usa endereços de células, não os números, para que o resultado mude sozinho quando o dado mudar.</p>
+<ul><li>Contas: <code>=B2+B3</code>, <code>=B2-B3</code>, <code>=B2*C2</code> (multiplicar), <code>=B2/2</code> (dividir).</li>
+<li><code>=SOMA(B2:B10)</code> soma de B2 até B10. Os dois pontos querem dizer "até".</li>
+<li><code>=MÉDIA(B2:B10)</code>, <code>=MÁXIMO(B2:B10)</code>, <code>=MÍNIMO(B2:B10)</code>.</li></ul>
+${S(["A","B","C","D"],[["Produto","Qtd","Preço","Total"],["Camiseta","12","39,90","=B2*C2"],["Calça","5","129,90","=B3*C3"],["","","Soma","=SOMA(D2:D3)"]])}
+<p><b>Truque da alça</b>: faça a fórmula na D2, clique nela e arraste o quadradinho do canto inferior direito para baixo. O Excel copia a fórmula ajustando a linha (D3 vira <code>=B3*C3</code>). Atalho para soma rápida: selecione a célula abaixo dos números e aperte <span class="kbd">Alt + =</span>.</p>
+<p>No Excel em português, os itens dentro da fórmula são separados por <b>ponto e vírgula</b>: <code>=SOMA(B2;B5;B9)</code>.</p>`,
+st:["Monte a tabela do exemplo.","Em D2 digite =B2*C2 e aperte Enter.","Arraste a alça de D2 para baixo até a última linha.","Embaixo dos totais, aperte Alt + = e Enter."],
+loja:"Total vendido no dia: =SOMA das vendas. Ticket médio: =MÉDIA dos valores das vendas. Maior venda do mês: =MÁXIMO.",
+q:[{p:"Como começa toda fórmula no Excel?",o:["Com +","Com =","Com #","Com $"],c:1,e:"O sinal de igual avisa ao Excel que vem uma conta."},
+{p:"Qual fórmula soma as células de B2 até B20?",o:["=SOMA(B2-B20)","=SOMA(B2:B20)","=SOMA B2 até B20","=B2+B20"],c:1,e:"Os dois pontos indicam o intervalo de B2 até B20. =B2+B20 somaria só as duas."},
+{p:"Por que usar =B2*C2 em vez de digitar =12*39,90?",o:["Fica mais bonito","Porque o resultado se atualiza quando o dado muda","Porque é obrigatório","Não faz diferença"],c:1,e:"Com endereço de célula, se a quantidade mudar, o total muda sozinho."}]},
+{id:"xl4",m:"xl",t:"Porcentagem, desconto e o cifrão que trava",min:15,
+ex:`<p>Porcentagem aparece toda hora: desconto, comissão, margem, meta.</p>
+<ul><li>10% de um valor: <code>=B2*10%</code></li>
+<li>Preço com 10% de desconto: <code>=B2*(1-10%)</code> ou <code>=B2*90%</code></li>
+<li>Quanto da meta foi batido: <code>=vendido/meta</code>, por exemplo <code>=B2/C2</code>, e formate como % (botão %).</li>
+<li>Margem sobre a venda: <code>=(venda-custo)/venda</code></li></ul>
+<p><b>O cifrão $ trava a célula.</b> Quando você arrasta uma fórmula, os endereços andam junto. Se a taxa de comissão está só numa célula, a <code>F1</code>, ela não pode andar. Escreva <code>$F$1</code>. Atalho: clique no endereço dentro da fórmula e aperte <span class="kbd">F4</span>.</p>
+${S(["A","B","C"],[["Vendedor","Vendido","Comissão"],["Ana","8.500","=B2*$F$1"],["Bruno","6.200","=B3*$F$1"]])}
+<p class="soft">No exemplo, F1 tem 3%. Sem o $, ao arrastar, a fórmula iria procurar F2, F3, que estão vazias, e daria zero.</p>`,
+st:["Coloque 3% na célula F1.","Em C2 digite =B2*F1 e, com o cursor em F1, aperte F4 (vira $F$1).","Arraste a fórmula para baixo.","Selecione um resultado de meta e clique no botão % para formatar."],
+loja:"Planilha de comissão: vendas de cada vendedor vezes a taxa que fica fixa numa célula. Mudou a taxa? Muda numa célula só e tudo recalcula.",
+q:[{p:"Um produto custa R$ 200 e tem 15% de desconto. Qual fórmula dá o preço final (valor em B2)?",o:["=B2-15","=B2*15%","=B2*(1-15%)","=B2/15"],c:2,e:"1 menos 15% é 85%. R$ 200 x 85% = R$ 170. =B2*15% daria só o valor do desconto (R$ 30)."},
+{p:"Para que serve o $ em $F$1?",o:["Formatar como dinheiro","Travar a célula ao arrastar a fórmula","Somar","Deixar em negrito"],c:1,e:"O $ fixa coluna e linha. Formato de dinheiro é outra coisa (botão de moeda)."},
+{p:"Qual tecla coloca os $ automaticamente no endereço?",o:["F2","F4","F12","Esc"],c:1,e:"F4 alterna entre $F$1, F$1, $F1 e F1."}]},
+{id:"xl5",m:"xl",t:"SE, CONT.SE e SOMASE: a planilha decide sozinha",min:20,
+ex:`<p><b>SE</b> faz uma pergunta e dá uma resposta para "sim" e outra para "não":</p>
+<p><code>=SE(B2&lt;=C2;"Comprar";"OK")</code> lê-se: se o estoque (B2) for menor ou igual ao mínimo (C2), escreva Comprar, senão escreva OK.</p>
+${S(["A","B","C","D"],[["Produto","Estoque","Mínimo","Situação"],["Camiseta P","3","10","Comprar"],["Calça 40","15","5","OK"]])}
+<p><b>CONT.SE</b> conta quantas células atendem a uma condição: <code>=CONT.SE(D2:D100;"Comprar")</code> diz quantos produtos precisam de reposição.</p>
+<p><b>SOMASE</b> soma só o que atende a condição: <code>=SOMASE(A2:A200;"Ana";C2:C200)</code> soma as vendas (coluna C) só onde o vendedor (coluna A) é Ana.</p>
+<p>Sinais de comparação: <code>&gt;</code> maior, <code>&lt;</code> menor, <code>&gt;=</code> maior ou igual, <code>&lt;=</code> menor ou igual, <code>=</code> igual, <code>&lt;&gt;</code> diferente. Texto vai entre aspas.</p>`,
+st:["Monte a tabela de estoque com Produto, Estoque e Mínimo.","Em D2 escreva =SE(B2<=C2;\"Comprar\";\"OK\") e arraste.","Numa célula ao lado, conte: =CONT.SE(D2:D10;\"Comprar\")."],
+loja:"Toda segunda o gerente pergunta o que precisa repor. Com a coluna Situação, você filtra por Comprar e manda a lista pronta.",
+q:[{p:"O que =SE(B2>100;\"Meta\";\"Abaixo\") mostra se B2 for 80?",o:["Meta","Abaixo","80","Erro"],c:1,e:"80 não é maior que 100, então vale a segunda resposta: Abaixo."},
+{p:"Para contar quantas vendas foram no cartão (coluna E), use:",o:["=SOMA(E:E)","=CONT.SE(E:E;\"Cartão\")","=SE(E:E)","=MÉDIA(E:E)"],c:1,e:"CONT.SE conta as células que batem com o critério \"Cartão\"."},
+{p:"Quanto a vendedora Ana vendeu no mês, com nomes na coluna A e valores na C?",o:["=CONT.SE(A:A;\"Ana\")","=SOMASE(A:A;\"Ana\";C:C)","=SOMA(C:C)","=SE(A:A=\"Ana\")"],c:1,e:"SOMASE soma a coluna C apenas nas linhas em que a coluna A é Ana. CONT.SE só diria quantas vendas ela fez."}]},
+{id:"xl6",m:"xl",t:"PROCV e PROCX: buscar o preço pelo código",min:20,
+ex:`<p>Você tem uma tabela de produtos (código, nome, preço) e quer, digitando só o código, trazer o nome e o preço. Isso é <b>procurar</b>.</p>
+${S(["A","B","C"],[["Código","Produto","Preço"],["101","Camiseta P","39,90"],["102","Calça 40","129,90"],["103","Boné","49,90"]])}
+<p><b>PROCV</b> (funciona em qualquer Excel):<br><code>=PROCV(F2;A2:C100;3;FALSO)</code></p>
+<ol><li><code>F2</code>: o que procurar (o código digitado).</li><li><code>A2:C100</code>: onde procurar. O código precisa estar na primeira coluna dessa área.</li><li><code>3</code>: de qual coluna da área trazer a resposta (3ª coluna = Preço).</li><li><code>FALSO</code>: busca exata. Sempre use FALSO.</li></ol>
+<p><b>PROCX</b> (Excel do Microsoft 365 e 2021 em diante), mais simples:<br><code>=PROCX(F2;A2:A100;C2:C100)</code> procura F2 na coluna de códigos e devolve o que está na coluna de preços.</p>
+<p>Se aparecer <code>#N/D</code>, o código não foi encontrado: confira se foi digitado certo ou se tem espaço sobrando.</p>`,
+st:["Monte a tabela de produtos acima, nas colunas A a C.","Em F2 digite um código, por exemplo 102.","Em G2 escreva =PROCV(F2;A2:C100;2;FALSO) para o nome.","Em H2 escreva =PROCV(F2;A2:C100;3;FALSO) para o preço.","Troque o código em F2 e veja tudo mudar."],
+loja:"Planilha de pedido para fornecedor: você digita só os códigos e as quantidades, o nome e o preço aparecem sozinhos e o total é calculado.",
+q:[{p:"Em =PROCV(F2;A2:C100;3;FALSO), o número 3 significa:",o:["Procurar 3 vezes","Trazer o valor da 3ª coluna da área","Linha 3","3 casas decimais"],c:1,e:"É o número da coluna, contando a partir da primeira coluna da área A2:C100. A 3ª é a C (Preço)."},
+{p:"O PROCV retornou #N/D. O mais provável é:",o:["O Excel travou","O código procurado não existe na tabela","Falta o $","A coluna está estreita"],c:1,e:"#N/D quer dizer não disponível: não achou. Confira o código, espaços sobrando ou se número foi salvo como texto."},
+{p:"No PROCV, o código procurado precisa estar:",o:["Na última coluna da área","Na primeira coluna da área","Em qualquer lugar","Em outra aba obrigatoriamente"],c:1,e:"O PROCV sempre procura na primeira coluna da área. O PROCX não tem essa limitação."}]},
+{id:"xl7",m:"xl",t:"Organizar: classificar, filtrar, congelar e destacar",min:18,
+ex:`<p>Com centenas de linhas, você precisa achar as coisas rápido.</p>
+<ul><li><b>Formatar como Tabela</b> (Página Inicial): clique dentro dos dados e escolha um estilo. Ganha cores alternadas, filtro no cabeçalho e fórmulas que se estendem sozinhas. Ótimo para quase toda lista.</li>
+<li><b>Filtro</b>: setinha no cabeçalho. Mostra só o que você quer (só vendedor Ana, só situação Comprar). Atalho: <span class="kbd">Ctrl + Shift + L</span>. Filtro esconde, não apaga.</li>
+<li><b>Classificar</b>: na mesma setinha, ordem de A a Z ou do maior para o menor. Clique dentro da tabela antes, nunca selecione só uma coluna, senão os dados se misturam.</li>
+<li><b>Congelar Painéis</b> (Exibir > Congelar Painéis > Congelar Linha Superior): o cabeçalho fica parado quando você rola para baixo.</li>
+<li><b>Formatação Condicional</b> (Página Inicial): pinta sozinho. Por exemplo, estoque menor que 5 em vermelho.</li>
+<li><b>Localizar</b>: <span class="kbd">Ctrl + L</span> no Excel em português (<span class="kbd">Ctrl + F</span> em inglês).</li></ul>`,
+st:["Clique em qualquer célula da sua lista.","Página Inicial > Formatar como Tabela, escolha um estilo e confirme que tem cabeçalho.","Use a setinha de uma coluna para filtrar e depois para Limpar Filtro.","Exibir > Congelar Painéis > Congelar Linha Superior.","Selecione a coluna de estoque > Formatação Condicional > Realçar Regras das Células > É Menor do que > 5."],
+loja:"Relatório de vendas do mês tirado do sistema: formate como tabela, filtre por vendedor, classifique do maior para o menor valor. Em 1 minuto você responde quem mais vendeu.",
+q:[{p:"Quer manter o cabeçalho visível ao rolar a planilha. Onde fica isso?",o:["Inserir > Cabeçalho","Exibir > Congelar Painéis","Dados > Filtro","Arquivo > Imprimir"],c:1,e:"Exibir > Congelar Painéis > Congelar Linha Superior."},
+{p:"Você filtrou só as vendas da Ana. As outras vendas:",o:["Foram apagadas","Estão escondidas, voltam ao limpar o filtro","Foram para outra aba","Foram somadas"],c:1,e:"Filtro só esconde. Limpe o filtro e tudo volta."},
+{p:"Para pintar de vermelho automaticamente o estoque abaixo de 5, use:",o:["Cor de preenchimento manual","Formatação Condicional","Congelar Painéis","PROCV"],c:1,e:"Formatação Condicional aplica a cor sozinha e atualiza quando o número muda."}]},
+{id:"xl8",m:"xl",t:"Tabela dinâmica e gráfico: o relatório do mês",min:20,
+ex:`<p>A <b>Tabela Dinâmica</b> resume uma lista enorme em poucos cliques, sem fórmula. Exemplo: 600 vendas no mês viram um quadro "total por vendedor" ou "total por forma de pagamento".</p>
+<ol><li>Clique dentro da lista de vendas (precisa ter cabeçalho e não ter linhas vazias no meio).</li>
+<li>Inserir > Tabela Dinâmica > OK (abre numa nova aba).</li>
+<li>À direita aparecem os nomes das colunas. Arraste <b>Vendedor</b> para <b>Linhas</b> e <b>Valor</b> para <b>Valores</b>.</li>
+<li>Pronto: total por vendedor. Troque Vendedor por Forma de pagamento e veja outro resumo.</li></ol>
+<p>Se os dados mudarem, clique na tabela dinâmica e use <b>Atualizar</b> (botão direito > Atualizar). Ela não atualiza sozinha.</p>
+<p><b>Gráfico</b>: selecione o resumo e vá em Inserir > Gráficos. Coluna ou barra para comparar (vendas por vendedor), linha para mostrar evolução (vendas dia a dia). Pizza só com poucas fatias.</p>`,
+st:["Tenha uma lista com Data, Vendedor, Forma de pagamento e Valor.","Inserir > Tabela Dinâmica > OK.","Arraste Vendedor para Linhas e Valor para Valores.","Clique no resumo e vá em Inserir > Gráfico de Colunas.","Mude um valor na lista original e use Atualizar na tabela dinâmica."],
+loja:"O gerente pede: quanto entrou em Pix, cartão e dinheiro no mês? Tabela dinâmica com Forma de pagamento nas Linhas e Valor em Valores. Resposta em 30 segundos.",
+q:[{p:"Para ver o total vendido por vendedor numa lista de 600 vendas, o mais rápido é:",o:["Somar na calculadora","Tabela Dinâmica","Copiar e colar no Word","Congelar Painéis"],c:1,e:"A tabela dinâmica agrupa e soma por categoria automaticamente."},
+{p:"Mudou um valor na lista original. A tabela dinâmica:",o:["Atualiza sozinha sempre","Precisa do comando Atualizar","Precisa ser apagada","Vira gráfico"],c:1,e:"Botão direito nela > Atualizar. Esquecer isso é um erro comum."},
+{p:"Para mostrar as vendas dia a dia ao longo do mês, o melhor gráfico é:",o:["Pizza","Linha","Nenhum","Rosca"],c:1,e:"Gráfico de linha mostra evolução no tempo. Pizza serve para poucas partes de um todo."}]},
+{id:"xl9",m:"xl",t:"Imprimir e enviar planilha sem passar vergonha",min:10,
+ex:`<p>Planilha impressa costuma sair cortada em várias folhas. Antes de imprimir, sempre veja a prévia em Arquivo > Imprimir (<span class="kbd">Ctrl + P</span>).</p>
+<ul><li><b>Orientação</b>: Paisagem (deitada) quando tem muitas colunas.</li>
+<li><b>Dimensionamento</b>: "Ajustar Todas as Colunas em Uma Página" resolve quase sempre.</li>
+<li><b>Área de impressão</b>: selecione só o pedaço que quer e vá em Layout da Página > Área de Impressão > Definir.</li>
+<li><b>Repetir cabeçalho</b> em todas as folhas: Layout da Página > Imprimir Títulos > Linhas a repetir na parte superior.</li></ul>
+<p><b>Mandar para alguém de fora</b> (contador, fornecedor): prefira PDF. Arquivo > Salvar como > escolha PDF no tipo. Mandar o .xlsx deixa a pessoa ver fórmulas e outras abas, inclusive custos.</p>`,
+st:["Abra uma planilha e aperte Ctrl + P.","Mude para Paisagem.","Em Dimensionamento, escolha Ajustar Todas as Colunas em Uma Página.","Feche a prévia e salve uma cópia em PDF pelo Salvar como."],
+loja:"Lista de preços para o fornecedor: mande em PDF. Se mandar o Excel, vai junto a aba com o seu custo e sua margem.",
+q:[{p:"A planilha impressa saiu com uma coluna sozinha numa segunda folha. Solução:",o:["Diminuir a fonte de tudo na mão","Ajustar Todas as Colunas em Uma Página","Imprimir duas vezes","Apagar a coluna"],c:1,e:"Essa opção em Dimensionamento encaixa as colunas na largura de uma folha."},
+{p:"Por que mandar a lista de preços ao fornecedor em PDF?",o:["Fica colorido","Ele não vê fórmulas nem outras abas com custos","PDF é mais pesado","É obrigatório por lei"],c:1,e:"O PDF mostra só o que foi impresso, sem dados internos escondidos."},
+{p:"Planilha com muitas colunas imprime melhor em:",o:["Retrato","Paisagem","Tanto faz","Frente e verso"],c:1,e:"Paisagem é a folha deitada: cabe mais coluna."}]},
+{id:"wd1",m:"wd",t:"Word básico: digitar, formatar e salvar",min:12,
+ex:`<p>No Word você escreve como num caderno, mas com poder de formatar.</p>
+<ul><li><b>Selecionar</b>: clique e arraste. Duplo clique seleciona uma palavra, três cliques um parágrafo. <span class="kbd">Ctrl + T</span> seleciona tudo (em inglês, <span class="kbd">Ctrl + A</span>).</li>
+<li><b>Fonte e tamanho</b>: Página Inicial. Para documentos da loja, Arial ou Calibri, tamanho 11 ou 12.</li>
+<li><b>Negrito</b> <span class="kbd">Ctrl + N</span>, <i>itálico</i> <span class="kbd">Ctrl + I</span>, sublinhado <span class="kbd">Ctrl + S</span> (Office em português).</li>
+<li><b>Alinhamento</b>: à esquerda, centralizado (títulos), justificado (texto formal, as linhas ficam retinhas nos dois lados).</li>
+<li><b>Lista</b>: botões de marcadores e numeração.</li>
+<li><b>Revisão</b>: palavra sublinhada em vermelho tem erro de digitação. Clique com o botão direito para ver a sugestão.</li></ul>
+<p>Salve logo no começo (<span class="kbd">F12</span> abre Salvar como) e depois vá salvando.</p>`,
+st:["Abra o Word e escolha Documento em branco.","Escreva um título e um parágrafo.","Selecione o título, centralize e coloque em negrito, tamanho 16.","Selecione o parágrafo e deixe justificado.","Aperte F12 e salve com um nome claro."],
+loja:"Aviso para funcionários sobre a reunião de sexta: título centralizado em negrito, texto justificado, data e assinatura do gerente no fim.",
+q:[{p:"Para deixar o texto com as duas margens retinhas, use:",o:["Centralizar","Justificar","Negrito","Marcadores"],c:1,e:"Justificado alinha nos dois lados. Bom para documentos formais."},
+{p:"Uma palavra aparece sublinhada em vermelho. Significa:",o:["Link","Provável erro de ortografia","Texto apagado","Comentário"],c:1,e:"É o corretor. Clique com o botão direito para ver as sugestões."},
+{p:"Qual tecla abre o Salvar como direto?",o:["F2","F5","F12","Esc"],c:2,e:"F12 abre Salvar como em Word e Excel."}]},
+{id:"wd2",m:"wd",t:"Documentos da loja: comunicado, declaração e PDF",min:18,
+ex:`<p>Documento profissional tem cara de documento: logo, data, assunto claro e assinatura.</p>
+<ul><li><b>Cabeçalho com logo</b>: Inserir > Cabeçalho > Em branco. Dentro dele, Inserir > Imagens. O cabeçalho se repete em todas as páginas.</li>
+<li><b>Rodapé</b>: endereço e telefone da loja. Inserir > Número de Página, se for longo.</li>
+<li><b>Tabela</b>: Inserir > Tabela, escolha linhas e colunas. Para listar produtos, horários, escala.</li>
+<li><b>Margens</b>: Layout > Margens > Normal.</li>
+<li><b>Salvar em PDF</b>: Arquivo > Salvar como > tipo PDF (ou Arquivo > Exportar > Criar PDF).</li></ul>
+<p>Estrutura de um comunicado: cidade e data; título (COMUNICADO); a quem se dirige; o recado em frases curtas (o quê, quando, onde); assinatura com nome e cargo.</p>
+<p><b>Dica de ouro</b>: faça um modelo. Depois do primeiro comunicado bonito, salve como <code>MODELO comunicado.docx</code> e sempre comece por ele, salvando com outro nome.</p>`,
+st:["Inserir > Cabeçalho > Em branco, e coloque o nome ou logo da loja.","Escreva cidade e data alinhadas à direita.","Título COMUNICADO centralizado em negrito.","Texto do recado e assinatura no fim.","Arquivo > Salvar como > PDF."],
+loja:"Comunicado aos clientes: 'Informamos que no dia 25/12 a loja estará fechada. Retornamos no dia 26/12, das 9h às 18h.' Impresso na vitrine e mandado em PDF para as redes.",
+q:[{p:"Para o logo aparecer no topo de todas as páginas, coloque-o:",o:["No meio do texto","No cabeçalho","No rodapé","Numa tabela"],c:1,e:"O cabeçalho se repete automaticamente em todas as páginas."},
+{p:"O que é obrigatório num comunicado bem feito?",o:["Muitas cores","Data, assunto claro e assinatura","Fonte decorativa","Pelo menos duas páginas"],c:1,e:"Quem lê precisa saber quando foi escrito, do que se trata e quem assina."},
+{p:"Por que criar um arquivo MODELO?",o:["Para ocupar espaço","Para começar os próximos documentos prontos e iguais","Porque o Word exige","Para imprimir mais rápido"],c:1,e:"Você ganha tempo e todos os documentos da loja ficam padronizados."}]},
+{id:"wd3",m:"wd",t:"Localizar, substituir e mala direta",min:12,
+ex:`<p><b>Localizar</b> uma palavra: <span class="kbd">Ctrl + L</span> no Word em português (<span class="kbd">Ctrl + F</span> em inglês).</p>
+<p><b>Substituir</b>: <span class="kbd">Ctrl + U</span> em português (<span class="kbd">Ctrl + H</span> em inglês). Exemplo: o modelo do ano passado diz 2026 e você quer 2027 em tudo. Substituir tudo resolve. Confira depois.</p>
+<p><b>Mala direta</b> (guia Correspondências): junta um texto do Word com uma lista do Excel e gera uma carta para cada nome. É mais avançado, mas útil para mandar a mesma carta a 40 clientes ou fornecedores, cada uma com o nome certo.</p>
+<ol><li>Tenha no Excel uma lista com cabeçalho: Nome, Endereço.</li>
+<li>No Word: Correspondências > Iniciar Mala Direta > Cartas.</li>
+<li>Selecionar Destinatários > Usar Lista Existente > escolha o Excel.</li>
+<li>Inserir Campo de Mesclagem onde vai o nome.</li>
+<li>Concluir e Mesclar.</li></ol>`,
+st:["Abra um documento com algum texto.","Aperte Ctrl + U (ou Ctrl + H no Office em inglês).","Em Localizar digite uma palavra, em Substituir outra.","Clique em Substituir tudo e confira o resultado."],
+loja:"Carta de aniversário para clientes cadastrados com desconto: lista no Excel, texto no Word, mala direta gera todas com o nome de cada um.",
+q:[{p:"Quer trocar 2026 por 2027 no documento inteiro. Use:",o:["Ler tudo e trocar na mão","Substituir (Ctrl + U em português)","Ctrl + Z","Imprimir"],c:1,e:"Substituir troca todas as ocorrências de uma vez."},
+{p:"Mala direta junta:",o:["Dois PDFs","Um texto do Word com uma lista do Excel","Duas planilhas","E-mail e agenda"],c:1,e:"O Word puxa cada linha da lista e gera um documento para cada uma."},
+{p:"A mala direta fica em qual guia do Word?",o:["Inserir","Correspondências","Exibir","Design"],c:1,e:"Guia Correspondências."}]},
+{id:"ol1",m:"ol",t:"E-mail profissional que ninguém responde 'hã?'",min:14,
+ex:`<p>Partes do e-mail:</p>
+<ul><li><b>Para</b>: quem precisa agir.</li>
+<li><b>Cc</b> (com cópia): quem só precisa saber. Todos veem.</li>
+<li><b>Cco</b> (cópia oculta): ninguém vê quem está ali. Use ao mandar para muitos clientes ou fornecedores, para não expor os e-mails uns dos outros.</li>
+<li><b>Assunto</b>: diga o que é. "Pedido 4512 - entrega atrasada", não "oi".</li>
+<li><b>Anexo</b>: ícone do clipe. Escreva no texto "segue em anexo" e confira se anexou mesmo antes de enviar.</li></ul>
+<p>Estrutura do texto: saudação ("Bom dia, Carlos,"), o motivo em 1 frase, os detalhes em frases curtas, o que você precisa e até quando, despedida ("Atenciosamente,") e assinatura.</p>
+<p><b>Assinatura automática</b> no Outlook: Arquivo > Opções > Email > Assinaturas. Coloque nome, cargo, loja e telefone.</p>
+<p><b>Responder</b> responde só a quem enviou. <b>Responder a todos</b> manda para todo mundo que estava no e-mail. Pense antes de usar.</p>`,
+st:["Clique em Novo Email.","Preencha Para e um Assunto claro.","Escreva saudação, motivo, detalhes, pedido com prazo e despedida.","Anexe o arquivo pelo clipe.","Releia, confira o anexo e só então clique em Enviar."],
+loja:"Assunto: Pedido 4512 - faltaram 6 camisetas P. Bom dia, Carlos. Recebemos hoje o pedido 4512 e vieram 18 camisetas P, mas a nota fiscal cobra 24. Segue foto da contagem em anexo. Pode nos enviar as 6 faltantes ou emitir o abatimento até sexta? Atenciosamente, [seu nome], Assistente Administrativo.",
+q:[{p:"Vai mandar a mesma promoção para 50 clientes. Onde coloca os e-mails?",o:["Para","Cc","Cco","Assunto"],c:2,e:"Cco esconde a lista. Ninguém vê o e-mail dos outros clientes."},
+{p:"Qual o melhor assunto?",o:["Oi","Urgente!!!","Nota fiscal 8831 - valor divergente","Assunto"],c:2,e:"O assunto diz do que se trata e facilita achar o e-mail depois."},
+{p:"O gerente deve só ficar sabendo da conversa com o fornecedor. Ele vai em:",o:["Para","Cc","Cco","Não vai"],c:1,e:"Cc é para quem acompanha. Para é para quem precisa agir."}]},
+{id:"ol2",m:"ol",t:"Organizar a caixa de entrada e a agenda",min:10,
+ex:`<p>Caixa de entrada cheia esconde coisa importante. Alguns hábitos:</p>
+<ul><li><b>Pastas</b>: clique com o botão direito em Caixa de Entrada > Nova Pasta. Ex.: Fornecedores, Contabilidade, Gerência.</li>
+<li><b>Sinalizar</b> (bandeirinha): marca o que você precisa resolver depois.</li>
+<li><b>Pesquisar</b>: caixa de pesquisa no topo. Digite o número do pedido ou o nome do fornecedor.</li>
+<li><b>Agenda / Calendário</b>: Novo Compromisso para lembretes (vencimento de boleto, visita de fornecedor). Novo Evento ou Reunião para chamar outras pessoas.</li>
+<li><b>Lembrete</b>: coloque 1 dia antes dos vencimentos.</li></ul>
+<p>Regra prática: ao terminar um e-mail, ou responde, ou sinaliza, ou arquiva na pasta. Não deixe parado na entrada.</p>`,
+st:["Crie três pastas: Fornecedores, Contabilidade, Gerência.","Arraste um e-mail para a pasta certa.","Sinalize um e-mail que precisa de resposta.","Abra o Calendário e crie um compromisso de vencimento com lembrete de 1 dia."],
+loja:"Boleto do aluguel vence todo dia 10: um compromisso repetido todo mês no dia 9, com lembrete. Nunca mais atraso.",
+q:[{p:"Um e-mail que você precisa resolver amanhã. O que fazer?",o:["Apagar","Sinalizar","Responder a todos","Ignorar"],c:1,e:"A bandeirinha deixa ele marcado na sua lista de pendências."},
+{p:"Para não esquecer vencimentos de boletos, use:",o:["Pastas","Calendário com lembrete","Cco","Assinatura"],c:1,e:"Compromisso no calendário com lembrete avisa antes do vencimento."},
+{p:"Precisa achar um e-mail antigo do pedido 4512. Mais rápido:",o:["Rolar a caixa toda","Pesquisar 4512","Pedir de novo ao fornecedor","Ver a lixeira"],c:1,e:"A pesquisa acha pelo número em segundos."}]},
+{id:"pp1",m:"pp",t:"PowerPoint e Teams: o básico para não travar",min:12,
+ex:`<p><b>PowerPoint</b> faz apresentações em slides. Na loja aparece em reunião de resultados ou treinamento.</p>
+<ul><li>Página Inicial > Novo Slide. Escolha um layout (título e conteúdo).</li>
+<li>Design: escolha um tema para todos os slides ficarem iguais.</li>
+<li>Pouco texto por slide: um título e no máximo 4 linhas curtas.</li>
+<li>Cole um gráfico do Excel: copie no Excel (<span class="kbd">Ctrl + C</span>) e cole no slide.</li>
+<li>Apresentar: <span class="kbd">F5</span> começa do início. Esc sai.</li></ul>
+<p><b>Teams</b> (ou Google Meet, WhatsApp, depende da loja) serve para conversar e fazer reunião por vídeo.</p>
+<ul><li>Entrar na reunião: clique no link do convite e em Ingressar agora.</li>
+<li>Antes de entrar, confira o microfone. Fique com o microfone desligado quando não estiver falando.</li>
+<li>Compartilhar: botão Compartilhar para mostrar sua tela ou uma janela. Prefira compartilhar só a janela, não a tela toda.</li></ul>`,
+st:["Abra o PowerPoint e crie uma apresentação em branco.","Escolha um tema em Design.","Crie 3 slides: título, resultados do mês, próximos passos.","Cole um gráfico vindo do Excel.","Aperte F5 para apresentar."],
+loja:"Reunião mensal: 3 slides com total vendido, comparação com a meta (gráfico de colunas do Excel) e os 3 produtos mais vendidos.",
+q:[{p:"Qual tecla começa a apresentação do primeiro slide?",o:["F2","F5","F12","Enter"],c:1,e:"F5 inicia a apresentação do começo."},
+{p:"Num slide, o ideal é:",o:["Texto longo, tudo que for falar","Título e poucas linhas curtas","Só imagens sem texto","Fonte bem pequena"],c:1,e:"O slide apoia a fala. Quem detalha é você."},
+{p:"Ao compartilhar a tela numa reunião, o mais seguro é:",o:["Compartilhar a tela toda","Compartilhar só a janela necessária","Não compartilhar nunca","Desligar a câmera"],c:1,e:"Compartilhando só a janela, ninguém vê e-mails ou notificações que aparecerem."}]},
+{id:"rot1",m:"rot",t:"Fechamento de caixa na planilha",min:18,
+ex:`<p>Fechar o caixa é conferir se o que tem na gaveta e nas maquininhas bate com o que o sistema diz que foi vendido. Cada loja tem seu processo; a ideia geral:</p>
+${S(["A","B","C","D"],[["Forma","Sistema","Conferido","Diferença"],["Dinheiro","1.250,00","1.240,00","=C2-B2"],["Cartão","3.480,00","3.480,00","=C3-B3"],["Pix","2.100,00","2.100,00","=C4-B4"],["Total","=SOMA(B2:B4)","=SOMA(C2:C4)","=C5-B5"]])}
+<ul><li><b>Fundo de troco</b>: o dinheiro que fica na gaveta para começar o dia. Não é venda. Desconte antes de comparar.</li>
+<li><b>Sangria</b>: dinheiro retirado da gaveta durante o dia (para depósito, por segurança). Anote e some no conferido.</li>
+<li><b>Diferença</b> negativa é falta, positiva é sobra. Na fórmula <code>=C2-B2</code>, o resultado de -10 é falta de R$ 10.</li></ul>
+<p>Use formatação condicional para pintar diferença diferente de zero. E guarde um arquivo por mês com uma linha por dia, ou uma aba por dia.</p>`,
+st:["Monte a tabela do exemplo.","Faça as fórmulas de diferença e total.","Aplique formato Moeda em B a D.","Formatação Condicional na coluna D: diferente de 0 fica vermelho.","Salve como Caixa 2027-01.xlsx."],
+loja:"Diferença de R$ -10 no dinheiro: antes de avisar o gerente, recontar, conferir sangrias anotadas e troco errado. Registre na planilha o que foi verificado.",
+q:[{p:"Sistema diz R$ 1.250 em dinheiro, você contou R$ 1.240. =C2-B2 dá:",o:["10","-10","1.240","0"],c:1,e:"1.240 - 1.250 = -10, ou seja, faltam R$ 10."},
+{p:"O fundo de troco deve ser:",o:["Somado como venda","Descontado antes de comparar com as vendas","Ignorado sempre","Mandado ao fornecedor"],c:1,e:"Ele já estava na gaveta antes de qualquer venda. Não é receita do dia."},
+{p:"Sangria é:",o:["Desconto dado ao cliente","Retirada de dinheiro da gaveta durante o dia","Erro do sistema","Tipo de nota fiscal"],c:1,e:"Retirada para guardar ou depositar. Precisa ser anotada para o caixa bater."}]},
+{id:"rot2",m:"rot",t:"Estoque e conferência de nota fiscal",min:18,
+ex:`<p><b>Controle de estoque</b> básico em planilha:</p>
+<p class="soft">Estoque atual = estoque anterior + entradas (compras) − saídas (vendas, trocas, perdas)</p>
+${S(["A","B","C","D","E","F"],[["Código","Produto","Anterior","Entrou","Saiu","Atual"],["101","Camiseta P","20","24","30","=C2+D2-E2"],["102","Calça 40","8","0","3","=C3+D3-E3"]])}
+<p>Some uma coluna Mínimo e use o SE da aula de fórmulas para avisar o que comprar.</p>
+<p><b>Conferência da nota fiscal</b> quando chega mercadoria. Compare três coisas: o <b>pedido</b> (o que a loja pediu), a <b>nota</b> (o que estão cobrando) e a <b>caixa</b> (o que chegou de verdade).</p>
+<ul><li>Dados da loja e do fornecedor corretos (nome, CNPJ).</li>
+<li>Produtos, quantidades e preços iguais ao pedido.</li>
+<li>Valor total e vencimento dos boletos.</li>
+<li>Diferença? Anote, fotografe e avise antes de lançar no sistema.</li></ul>`,
+st:["Monte a planilha de estoque do exemplo.","Faça a fórmula Atual e arraste.","Crie uma planilha de conferência: Produto, Pedido, Nota, Contado, OK?","Na coluna OK? use =SE(E(B2=C2;C2=D2);\"OK\";\"Divergente\")."],
+loja:"Chegaram 18 camisetas e a nota cobra 24. Não lance 24 no estoque. Registre 18, avise o fornecedor por e-mail com a foto (aula de e-mail) e informe o gerente.",
+q:[{p:"Estoque anterior 20, entrou 24, saiu 30. Estoque atual:",o:["74","14","26","44"],c:1,e:"20 + 24 - 30 = 14."},
+{p:"Na conferência da mercadoria, você compara:",o:["Só a nota","Pedido, nota fiscal e o que chegou","Só a caixa","O preço do concorrente"],c:1,e:"Os três precisam bater: o que pediu, o que cobraram e o que veio."},
+{p:"A nota cobra 24 unidades, chegaram 18. O certo é:",o:["Lançar 24 e esquecer","Registrar o que chegou e avisar o fornecedor e o gerente","Devolver tudo sem falar nada","Lançar 21"],c:1,e:"O estoque precisa refletir o real, e a diferença precisa ser cobrada."}]},
+{id:"rot3",m:"rot",t:"Contas a pagar e escala de funcionários",min:15,
+ex:`<p><b>Contas a pagar</b>: uma lista com o que a loja deve e quando vence.</p>
+${S(["A","B","C","D","E"],[["Fornecedor","Vencimento","Valor","Pago?","Situação"],["Malhas Sul","10/01/2027","2.300,00","Sim","Pago"],["Aluguel","10/01/2027","4.500,00","Não","=SE(D3=\"Sim\";\"Pago\";SE(B3&lt;HOJE();\"ATRASADO\";\"A vencer\"))"]])}
+<p><code>HOJE()</code> é a data de hoje e muda sozinha. A fórmula da coluna E diz: se foi pago, Pago; senão, se o vencimento já passou, ATRASADO; senão, A vencer. Isso é um SE dentro de outro SE.</p>
+<ul><li>Classifique por vencimento (aula Organizar) e filtre "Não pago" toda manhã.</li>
+<li>Formatação condicional pinta ATRASADO de vermelho.</li>
+<li>Some o total da semana com SOMASE.</li></ul>
+<p><b>Escala de funcionários</b>: nomes nas linhas, dias nas colunas, turno em cada célula (M, T, Folga). Use <code>=CONT.SE(B2:H2;"Folga")</code> para conferir se cada um tem a folga certa na semana, e Validação de Dados (Dados > Validação de Dados > Lista) para criar uma lista suspensa com M, T, Folga e evitar erro de digitação.</p>`,
+st:["Monte a planilha de contas do exemplo.","Faça a fórmula de Situação com HOJE() e arraste.","Formatação Condicional: texto que contém ATRASADO em vermelho.","Crie uma escala com lista suspensa M, T, Folga em Dados > Validação de Dados."],
+loja:"Toda manhã: abrir Contas a pagar, filtrar Não pago, ver o que vence hoje e amanhã e avisar quem paga. Dois minutos.",
+q:[{p:"O que a função HOJE() faz?",o:["Mostra a hora","Mostra a data de hoje e atualiza sozinha","Soma datas","Apaga datas antigas"],c:1,e:"HOJE() sempre traz a data atual do computador."},
+{p:"Para evitar que alguém digite \"folgaa\" na escala, use:",o:["Negrito","Validação de Dados com lista","Congelar Painéis","PROCV"],c:1,e:"A lista suspensa só aceita as opções que você definiu."},
+{p:"Para ver só as contas não pagas, o mais rápido é:",o:["Apagar as pagas","Filtrar a coluna Pago? por Não","Criar outro arquivo","Imprimir tudo"],c:1,e:"O filtro esconde as pagas sem apagar nada."}]}
+];
+const WEEKS=[
+ {t:"Conhecer a função e o computador",d:"Pergunte quais planilhas e sistemas a loja usa. Organize uma pasta de trabalho.",l:["comp1","comp2","comp3"]},
+ {t:"Primeiro contato com o Excel",d:"Crie uma lista de 10 produtos com código, nome, quantidade e preço, formatada.",l:["xl1","xl2"]},
+ {t:"Fórmulas do dia a dia",d:"Calcule o total de cada produto e o total geral. Treine a alça e o Alt + =.",l:["xl3"]},
+ {t:"Porcentagem e comissão",d:"Monte uma planilha de comissão com taxa fixa em $F$1 e uma de descontos.",l:["xl4"]},
+ {t:"A planilha que decide",d:"Planilha de estoque com Mínimo e coluna Situação (SE) mais contagem (CONT.SE).",l:["xl5"]},
+ {t:"Buscar com PROCV",d:"Planilha de pedido que traz nome e preço pelo código.",l:["xl6"]},
+ {t:"Organizar e resumir",d:"Pegue uma lista grande (50+ linhas), formate como tabela, filtre e faça uma tabela dinâmica com gráfico.",l:["xl7","xl8"]},
+ {t:"Imprimir e Word básico",d:"Imprima em PDF uma planilha em 1 página. Escreva um aviso simples no Word.",l:["xl9","wd1"]},
+ {t:"Documentos da loja",d:"Crie seu MODELO de comunicado com cabeçalho e salve em PDF. Teste o Substituir.",l:["wd2","wd3"]},
+ {t:"E-mail e agenda",d:"Escreva 3 e-mails de treino (fornecedor, contador, gerente). Crie pastas e um lembrete de vencimento.",l:["ol1","ol2"]},
+ {t:"Rotinas da loja",d:"Monte os 3 arquivos que você vai usar: caixa, estoque e contas a pagar.",l:["rot1","rot2","rot3","pp1"]},
+ {t:"Revisão e simulado",d:"Faça o simulado até acertar 8 de 10. Refaça as aulas com nota baixa.",l:[]}
+];
+const JOB=[["Estoque","Entradas, saídas, contagem e o que precisa repor."],["Notas fiscais","Conferir o que chegou com o pedido e lançar."],["Caixa","Fechamento do dia, sangrias, diferenças."],["Contas","Boletos, vencimentos, contas a pagar e receber."],["Relatórios","Vendas do mês, por vendedor, por forma de pagamento."],["Pessoas","Escala, folgas, ponto, documentos de funcionários."],["Comunicação","E-mail com fornecedores, contador e gerência."],["Documentos","Avisos, comunicados, declarações, arquivo organizado."]];
+const KEYS=[
+ ["Qualquer programa",[["Ctrl + C / V / X","Copiar, colar, recortar"],["Ctrl + Z","Desfazer"],["Ctrl + Y","Refazer"],["Alt + Tab","Trocar de janela"],["Windows + E","Abrir pastas"],["Windows + L","Bloquear o computador"],["Windows + Shift + S","Print de um pedaço da tela"],["Windows + V","Histórico do que você copiou"],["Ctrl + P","Imprimir"]]],
+ ["Office em português",[["Ctrl + B","Salvar"],["F12","Salvar como"],["Ctrl + N","Negrito"],["Ctrl + I","Itálico"],["Ctrl + S","Sublinhado"],["Ctrl + T","Selecionar tudo"],["Ctrl + L","Localizar"],["Ctrl + U","Substituir"],["Ctrl + O","Novo arquivo"],["Ctrl + A","Abrir arquivo"]]],
+ ["Excel",[["F2","Editar a célula"],["F4","Travar célula com $"],["Alt + =","Soma automática"],["Ctrl + ;","Data de hoje"],["Ctrl + Shift + L","Ligar ou desligar filtro"],["Ctrl + setas","Pular para o fim dos dados"],["Ctrl + Home","Voltar para A1"],["Ctrl + Page Down","Próxima aba"]]],
+ ["Office em inglês",[["Ctrl + S","Salvar"],["Ctrl + B","Negrito"],["Ctrl + U","Sublinhado"],["Ctrl + A","Selecionar tudo"],["Ctrl + F","Localizar"],["Ctrl + H","Substituir"]]]
+];
+const byId=Object.fromEntries(L.map(x=>[x.id,x]));
+const modName=id=>(MODS.find(m=>m.id===id)||{}).n||"Geral";
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=s=>document.querySelector(s);
+const app=$("#app");
+
+// ---------- estado ----------
+const LK="officeLoja.v1";
+let P={done:{},weeks:{}}, N=[];
+try{const s=JSON.parse(localStorage.getItem(LK)||"null");if(s){P=s.P||P;N=s.N||N}}catch(e){}
+const saveLocal=()=>{try{localStorage.setItem(LK,JSON.stringify({P,N}))}catch(e){}};
+const st=$("#st");
+const pushP=()=>saveLocal();
+const pushNote=n=>{n.u=false;saveLocal()};
+const delNote=()=>saveLocal();
+try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
+const BK="officeLoja.ultimoBackup";
+const ymd=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+function bkFile(){
+ const data=JSON.stringify({app:"office-na-loja",v:1,em:Date.now(),P,N});
+ const name="Office na loja backup "+ymd(new Date())+".json";
+ return {name,blob:new Blob([data],{type:"application/json"})};
+}
+function markBk(){try{localStorage.setItem(BK,String(Date.now()))}catch(e){}const el=$("#bkwhen");if(el)el.textContent=bkWhen()}
+function bkWhen(){let t=0;try{t=+localStorage.getItem(BK)||0}catch(e){}return t?"Último backup: "+new Date(t).toLocaleDateString("pt-BR"):"Você ainda não fez nenhum backup."}
+function backup(){
+ const {name,blob}=bkFile();
+ const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();
+ setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);
+ markBk();toast("Backup salvo na pasta Downloads",null);
+}
+async function shareBackup(){
+ const {name,blob}=bkFile();
+ try{const f=new File([blob],name,{type:"application/json"});await navigator.share({files:[f],title:name});markBk()}catch(e){if(e&&e.name!=="AbortError")backup()}
+}
+const canShareFiles=()=>{try{return !!(navigator.canShare&&navigator.canShare({files:[new File(["x"],"x.json",{type:"application/json"})]}))}catch(e){return false}};
+async function restore(file){
+ try{
+  const o=JSON.parse(await file.text());
+  if(!o||o.app!=="office-na-loja"||!o.P)throw 0;
+  const done={...P.done};for(const k in (o.P.done||{})){const v=+o.P.done[k];if(byId[k]&&v>=0)done[k]=Math.max(done[k]??0,v)}
+  const weeks={...P.weeks};for(const k in (o.P.weeks||{}))if(o.P.weeks[k])weeks[k]=true;
+  P={done,weeks};
+  let novas=0;
+  for(const r of (Array.isArray(o.N)?o.N:[])){
+   if(!r||typeof r.id!=="string")continue;
+   const n={id:r.id.slice(0,40),t:String(r.t??"").slice(0,120),b:String(r.b??"").slice(0,5000),m:String(r.m??"geral").slice(0,10),at:+r.at||Date.now()};
+   const i=N.findIndex(x=>x.id===n.id);
+   if(i<0){N.push(n);novas++}else if((N[i].at||0)<n.at)N[i]=n;
+  }
+  saveLocal();render();toast("Backup restaurado. "+novas+" anotação(ões) nova(s).",null);
+ }catch(e){toast("Esse arquivo não é um backup deste app.",null)}
+}
+let instEv=null;
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();instEv=e;$("#inst").hidden=false});
+window.addEventListener("appinstalled",()=>{$("#inst").hidden=true;instEv=null});
+{const ios=/iphone|ipad|ipod/i.test(navigator.userAgent),standalone=window.matchMedia("(display-mode: standalone)").matches||navigator.standalone;if(ios&&!standalone)$("#ioshint").hidden=false}
+if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+
+// ---------- telas ----------
+const score=id=>P.done[id];
+const pct=()=>Math.round(Object.keys(P.done).filter(k=>byId[k]).length/L.length*100);
+const curWeek=()=>{const i=WEEKS.findIndex((w,i)=>!P.weeks[i]);return i<0?WEEKS.length-1:i};
+const nextLesson=()=>L.find(l=>score(l.id)===undefined);
+
+function vPlano(){
+ const cw=curWeek(),w=WEEKS[cw],nl=nextLesson();
+ const wl=w.l.map(id=>byId[id]);
+ return `<section class="band"><div class="wrap hero">
+  <div class="now">
+   <small>Semana ${cw+1} de 12</small>
+   <h2 style="margin:0">${esc(w.t)}</h2>
+   <p style="margin:0">${esc(w.d)}</p>
+   ${nl?`<a class="btn" href="#aula-${nl.id}">Continuar: ${esc(nl.t)}</a>`:`<a class="btn" href="#simulado">Fazer o simulado</a>`}
+  </div>
+  <div class="stats">
+   <div class="big">${pct()}%</div>
+   <div class="meter"><i style="width:${pct()}%"></i></div>
+   <p class="soft">${Object.keys(P.done).filter(k=>byId[k]).length} de ${L.length} aulas concluídas. Ritmo sugerido: 3 a 4 dias por semana, 30 a 40 minutos por dia.</p>
+   <div class="mods">${MODS.map(m=>{const ls=L.filter(l=>l.m===m.id),d=ls.filter(l=>score(l.id)!==undefined).length,p=Math.round(d/ls.length*100);return `<div class="mrow"><span>${m.n}</span><div class="meter"><i style="width:${p}%"></i></div><span>${d}/${ls.length}</span></div>`}).join('')}</div>
+  </div>
+ </div></section>
+ <section class="band plane"><div class="wrap">
+  <h2>O que um assistente administrativo de loja faz</h2>
+  <p class="soft" style="max-width:68ch">Varia de loja para loja, mas estas tarefas aparecem em quase todas. Cada uma tem aula aqui.</p>
+  <ul class="job">${JOB.map(j=>`<li><b>${j[0]}</b>${j[1]}</li>`).join('')}</ul>
+ </div></section>
+ <section class="band"><div class="wrap">
+  <h2>Plano de 12 semanas</h2>
+  <p class="soft">Marque a semana quando fizer as aulas e a prática. Aula com nota abaixo de 2 de 3 merece repetir.</p>
+  <div class="weeks">${WEEKS.map((w,i)=>`<div class="wk${i===cw?' cur':''}">
+   <input type="checkbox" id="wk${i}" data-wk="${i}" ${P.weeks[i]?'checked':''} aria-label="Semana ${i+1} concluída">
+   <div><h3>Semana ${i+1}: ${esc(w.t)}</h3><div class="soft">Prática: ${esc(w.d)}</div>
+   <div class="chips">${w.l.map(id=>{const l=byId[id],s=score(id);return `<a class="chip${s!==undefined?' done':''}" href="#aula-${id}">${esc(l.t)}${s!==undefined?' · '+s+'/'+l.q.length:''}</a>`}).join('')}${i===11?`<a class="chip" href="#simulado">Simulado</a>`:''}</div></div>
+  </div>`).join('')}</div>
+ </div></section>`;
+}
+function vAulas(){
+ return `<section class="band"><div class="wrap">
+ <h2>Aulas</h2><p class="soft">Cada aula: explicação, passo a passo, exemplo da loja e 3 perguntas.</p>
+ ${MODS.map(m=>{const ls=L.filter(l=>l.m===m.id);return `<div class="mhead"><h3>${m.n}</h3><span class="soft">${ls.filter(l=>score(l.id)!==undefined).length} de ${ls.length} feitas</span></div>
+ <div class="grid">${ls.map(l=>{const s=score(l.id);return `<a class="card" href="#aula-${l.id}"><b>${esc(l.t)}</b><span class="tag${s!==undefined&&s>=2?' ok':''}">${s!==undefined?'Feita: '+s+' de '+l.q.length+' acertos':'Cerca de '+l.min+' min'}</span></a>`}).join('')}</div>`}).join('')}
+ </div></section>`;
+}
+let QZ=null;
+function vAula(id){
+ const l=byId[id];if(!l)return vAulas();
+ const i=L.indexOf(l),nx=L[i+1];
+ const mn=N.filter(n=>n.m===l.m).length;
+ return `<section class="band"><div class="wrap"><div class="lesson">
+  <a class="crumb" href="#aulas">← Aulas · ${modName(l.m)}</a>
+  <h2>${esc(l.t)}</h2>
+  <div class="ex">${l.ex}</div>
+  <h3>Passo a passo para treinar</h3>
+  <ol class="steps">${l.st.map(s=>`<li><span>${esc(s)}</span></li>`).join('')}</ol>
+  <div class="loja"><h3>Na loja</h3><p style="margin:0">${esc(l.loja)}</p></div>
+  <div class="row"><a class="btn" href="#notas" data-newnote="${l.m}">Anotar sobre ${modName(l.m)}${mn?' ('+mn+')':''}</a></div>
+  <div class="quiz" id="quiz"></div>
+  ${nx?`<div class="row"><a class="btn" href="#aula-${nx.id}">Próxima aula: ${esc(nx.t)} →</a></div>`:''}
+ </div></div></section>`;
+}
+function startQuiz(qs,lessonId){QZ={qs,i:0,ok:0,ans:null,lesson:lessonId};drawQuiz()}
+function drawQuiz(){
+ const box=$("#quiz");if(!box||!QZ)return;
+ const {qs,i}=QZ;
+ if(i>=qs.length){
+  const tot=qs.length,ok=QZ.ok;
+  const msg=ok/tot>=.8?"Mandou bem. Pode seguir.":ok/tot>=.6?"Quase lá. Releia os pontos que errou.":"Vale reler a explicação e tentar de novo.";
+  box.innerHTML=`<div class="qn">Resultado</div><div class="result">${ok} de ${tot}</div><p style="margin-top:10px">${msg}</p><div class="row"><button type="button" class="pri" id="qagain">Refazer</button></div>`;
+  return;
+ }
+ const q=qs[i];
+ box.innerHTML=`<div class="qn">Pergunta ${i+1} de ${qs.length}${q.from?' · '+esc(q.from):''}</div>
+ <div class="q">${esc(q.p)}</div>
+ <div class="opts">${q.o.map((o,k)=>`<button type="button" class="opt" data-k="${k}">${esc(o)}</button>`).join('')}</div>
+ <div id="fb"></div>`;
+}
+function answer(k){
+ if(!QZ||QZ.ans!==null)return;
+ const q=QZ.qs[QZ.i];QZ.ans=k;
+ const ok=k===q.c;if(ok)QZ.ok++;
+ document.querySelectorAll(".opt").forEach(b=>{b.disabled=true;const j=+b.dataset.k;if(j===q.c)b.classList.add("right");else if(j===k)b.classList.add("wrong")});
+ const last=QZ.i===QZ.qs.length-1;
+ $("#fb").innerHTML=`<div class="fb"><b class="${ok?'ok':'no'}">${ok?'Certo.':'Não é essa.'}</b> ${esc(q.e)}</div><div class="row"><button type="button" class="pri" id="qnext">${last?'Ver resultado':'Próxima'}</button></div>`;
+ $("#qnext").focus();
+ if(last&&QZ.lesson){const prev=P.done[QZ.lesson];P.done[QZ.lesson]=Math.max(prev??0,QZ.ok);pushP()}
+}
+function vSimulado(){
+ return `<section class="band"><div class="wrap"><div class="lesson">
+ <h2>Simulado</h2><p class="soft">10 perguntas sorteadas de todas as aulas. A meta é acertar 8. Pode fazer quantas vezes quiser.</p>
+ <div class="quiz" id="quiz"></div></div></div></section>`;
+}
+function sim(){
+ const all=L.flatMap(l=>l.q.map(q=>({...q,from:l.t})));
+ for(let i=all.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[all[i],all[j]]=[all[j],all[i]]}
+ startQuiz(all.slice(0,10),null);
+}
+function vAtalhos(){
+ return `<section class="band"><div class="wrap">
+ <h2>Atalhos</h2>
+ <p class="soft" style="max-width:68ch">Descubra o idioma do seu Office: se Ctrl + B salva, é o português; se deixa em negrito, é o inglês. Segure a primeira tecla e toque a segunda.</p>
+ <div class="keys">${KEYS.map(g=>`<div><h3>${g[0]}</h3><table>${g[1].map(r=>`<tr><td><span class="kbd">${r[0]}</span></td><td>${r[1]}</td></tr>`).join('')}</table></div>`).join('')}</div>
+ </div></section>`;
+}
+let editing=null,filt="",fmod="";
+function vNotas(){
+ return `<section class="band"><div class="wrap">
+ <h2>Minhas anotações</h2>
+ <p class="soft" style="max-width:68ch">Guarde aqui o que aprender no trabalho: onde fica cada planilha, o jeito da sua loja fechar o caixa, nomes de fornecedores, dúvidas para perguntar ao gerente. Não guarde senhas aqui.</p>
+ <form class="note-form" id="nf">
+  <div class="two"><div><label for="nt">Título</label><input id="nt" maxlength="120" required placeholder="Ex.: Onde fica a planilha de caixa"></div>
+  <div><label for="nm">Assunto</label><select id="nm"><option value="geral">Geral</option>${MODS.map(m=>`<option value="${m.id}">${m.n}</option>`).join('')}</select></div></div>
+  <div><label for="nb">Anotação</label><textarea id="nb" maxlength="5000" placeholder="Ex.: Fica na rede, pasta Loja > Caixa. O gerente quer o fechamento até 10h."></textarea></div>
+  <div class="row" style="margin:0"><button class="pri" type="submit" id="nsave">Salvar anotação</button><button type="button" id="ncancel" hidden>Cancelar edição</button></div>
+ </form>
+ <div class="two" style="margin-top:18px"><div><label for="nq">Procurar</label><input id="nq" type="search" placeholder="Palavra da anotação"></div>
+ <div><label for="nfm">Filtrar por assunto</label><select id="nfm"><option value="">Todos</option><option value="geral">Geral</option>${MODS.map(m=>`<option value="${m.id}">${m.n}</option>`).join('')}</select></div></div>
+ <div class="notes" id="nl"></div>
+ <div class="bk"><h3>Backup</h3>
+ <p>Tudo fica guardado só neste aparelho. Se você desinstalar o app, limpar os dados do navegador ou trocar de celular, perde o que não tiver backup. Faça um por semana e guarde no Drive ou mande para você no WhatsApp.</p>
+ <p class="soft" id="bkwhen">${bkWhen()}</p>
+ <div class="row"><button type="button" class="pri" id="bk">Salvar backup</button>${canShareFiles()?'<button type="button" id="bkshare">Enviar backup</button>':''}<label class="btn filebtn" style="margin:0">Restaurar backup<input type="file" id="rs" accept=".json,application/json"></label></div>
+ <p class="soft" style="margin-top:10px">Restaurar junta o backup com o que já está aqui: nada do que você tem agora é apagado.</p></div>
+ </div></section>`;
+}
+function drawNotes(){
+ const box=$("#nl");if(!box)return;
+ const q=filt.toLowerCase();
+ const list=N.filter(n=>(!fmod||n.m===fmod)&&(!q||(n.t+" "+n.b).toLowerCase().includes(q))).sort((a,b)=>(b.at||0)-(a.at||0));
+ if(!N.length){box.innerHTML=`<div class="empty">Nenhuma anotação ainda. Comece pela primeira coisa que te explicarem no trabalho.</div>`;return}
+ if(!list.length){box.innerHTML=`<div class="empty">Nada encontrado com esse filtro.</div>`;return}
+ box.innerHTML=list.map(n=>`<article class="note"><h3>${esc(n.t)}</h3><div class="meta">${esc(n.m==="geral"?"Geral":modName(n.m))} · ${new Date(n.at||0).toLocaleDateString("pt-BR")}</div><div class="body">${esc(n.b)}</div>
+ <div class="row"><button type="button" data-ed="${esc(n.id)}">Editar</button><button type="button" data-del="${esc(n.id)}">Apagar</button></div></article>`).join('');
+}
+let undoT=null,undoFn=null;
+function toast(msg,fn){$("#tmsg").textContent=msg;undoFn=fn;$("#tundo").hidden=!fn;$("#toast").hidden=false;clearTimeout(undoT);undoT=setTimeout(()=>{$("#toast").hidden=true;undoFn=null},6000)}
+
+// ---------- roteamento ----------
+let pendingMod=null;
+function render(){
+ const h=(location.hash||"#plano").slice(1);
+ const v=h.startsWith("aula-")?"aulas":h;
+ document.querySelectorAll("nav a").forEach(a=>{if(a.dataset.v===v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+ if(h.startsWith("aula-")){app.innerHTML=vAula(h.slice(5));if(byId[h.slice(5)])startQuiz(byId[h.slice(5)].q,h.slice(5))}
+ else if(h==="aulas")app.innerHTML=vAulas();
+ else if(h==="simulado"){app.innerHTML=vSimulado();sim()}
+ else if(h==="atalhos")app.innerHTML=vAtalhos();
+ else if(h==="notas"){app.innerHTML=vNotas();$("#nq").value=filt;$("#nfm").value=fmod;if(pendingMod){$("#nm").value=pendingMod;pendingMod=null;$("#nt").focus()}if(editing)fillEdit();drawNotes()}
+ else app.innerHTML=vPlano();
+}
+function fillEdit(){const n=N.find(x=>x.id===editing);if(!n){editing=null;return}$("#nt").value=n.t;$("#nm").value=n.m;$("#nb").value=n.b;$("#nsave").textContent="Salvar alterações";$("#ncancel").hidden=false}
+let lastHash=location.hash;
+window.addEventListener("hashchange",()=>{const was=lastHash;lastHash=location.hash;render();if(!(was===location.hash))window.scrollTo(0,0)});
+
+// ---------- eventos ----------
+document.addEventListener("click",e=>{
+ const t=e.target.closest("button,a");if(!t)return;
+ if(t.classList.contains("opt"))return answer(+t.dataset.k);
+ if(t.id==="qnext"){QZ.i++;QZ.ans=null;drawQuiz();const f=document.querySelector(".opt");if(f)f.focus();return}
+ if(t.id==="qagain"){if(QZ.lesson)startQuiz(byId[QZ.lesson].q,QZ.lesson);else sim();return}
+ if(t.dataset.newnote){pendingMod=t.dataset.newnote;editing=null;return}
+ if(t.dataset.ed){editing=t.dataset.ed;fillEdit();$("#nt").focus();window.scrollTo(0,0);return}
+ if(t.dataset.del){const i=N.findIndex(n=>n.id===t.dataset.del);if(i<0)return;const [n]=N.splice(i,1);if(editing===n.id){editing=null;render()}delNote(n.id);drawNotes();toast("Anotação apagada",()=>{n.u=true;N.push(n);pushNote(n);drawNotes()});return}
+ if(t.id==="ncancel"){editing=null;render();return}
+ if(t.id==="inst"){if(instEv){instEv.prompt();instEv.userChoice.finally(()=>{instEv=null;$("#inst").hidden=true})}return}
+ if(t.id==="bk"){backup();return}
+ if(t.id==="bkshare"){shareBackup();return}
+ if(t.id==="tundo"){$("#toast").hidden=true;if(undoFn)undoFn();undoFn=null;return}
+});
+document.addEventListener("change",e=>{
+ const t=e.target;
+ if(t.dataset&&t.dataset.wk!==undefined){if(t.checked)P.weeks[t.dataset.wk]=true;else delete P.weeks[t.dataset.wk];pushP();const y=window.scrollY;render();window.scrollTo(0,y);const f=document.getElementById(t.id);if(f)f.focus({preventScroll:true});return}
+ if(t.id==="nfm"){fmod=t.value;drawNotes()}
+ if(t.id==="rs"&&t.files&&t.files[0]){restore(t.files[0]);t.value=""}
+});
+document.addEventListener("input",e=>{if(e.target.id==="nq"){filt=e.target.value;drawNotes()}});
+document.addEventListener("submit",e=>{
+ if(e.target.id!=="nf")return;e.preventDefault();
+ const t=$("#nt").value.trim(),b=$("#nb").value.trim(),m=$("#nm").value;if(!t)return;
+ let n;
+ if(editing){n=N.find(x=>x.id===editing);if(n){n.t=t;n.b=b;n.m=m;n.at=Date.now();n.u=true}}
+ if(!n){n={id:"n"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),t,b,m,at:Date.now(),u:true};N.push(n)}
+ editing=null;pushNote(n);render();toast("Anotação salva",null);
+});
+document.addEventListener("keydown",e=>{
+ if(!QZ||!$("#quiz"))return;
+ if(["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName))return;
+ const n=parseInt(e.key,10);if(n>=1&&n<=4&&QZ.ans===null&&QZ.i<QZ.qs.length)answer(n-1);
+});
+
+render();
+}
+</script>
+</body>
+</html>
