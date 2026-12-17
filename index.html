@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Office na loja</title>
 <meta name="theme-color" content="#111111">
-<meta name="description" content="Curso de Excel, Word e e-mail para assistente administrativo de loja, com aulas, perguntas e anotações.">
+<meta name="description" content="Curso de Excel, Power BI, Word e e-mail para assistente administrativo de loja, com aulas, perguntas e anotações.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -128,7 +128,7 @@ footer{background:var(--plane);font-size:14px;color:var(--soft)}
 </head>
 <body>
 <header class="band"><div class="wrap">
-  <div><h1>Office na loja</h1><p>Excel, Word e e-mail para quem vai ser assistente administrativo de loja. Leia a explicação, faça o teste, siga o plano de 12 semanas.</p></div>
+  <div><h1>Office na loja</h1><p>Excel, Power BI, Word e e-mail para quem vai ser assistente administrativo de loja. Leia a explicação, faça o teste, siga o plano de 12 semanas.</p></div>
   <div class="hside"><span class="status" id="st">Salvo neste aparelho</span><button type="button" id="inst" class="inst" hidden>Instalar app</button><span class="status" id="ioshint" hidden>No iPhone: toque em Compartilhar e depois em Adicionar à Tela de Início.</span></div>
 </div></header>
 <nav aria-label="Seções"><div class="wrap">
@@ -147,6 +147,7 @@ footer{background:var(--plane);font-size:14px;color:var(--soft)}
 const MODS=[
  {id:"comp",n:"Computador e arquivos"},
  {id:"xl",n:"Excel"},
+ {id:"bi",n:"Power BI"},
  {id:"wd",n:"Word"},
  {id:"ol",n:"E-mail (Outlook)"},
  {id:"pp",n:"PowerPoint e Teams"},
@@ -304,6 +305,57 @@ loja:"Lista de preços para o fornecedor: mande em PDF. Se mandar o Excel, vai j
 q:[{p:"A planilha impressa saiu com uma coluna sozinha numa segunda folha. Solução:",o:["Diminuir a fonte de tudo na mão","Ajustar Todas as Colunas em Uma Página","Imprimir duas vezes","Apagar a coluna"],c:1,e:"Essa opção em Dimensionamento encaixa as colunas na largura de uma folha."},
 {p:"Por que mandar a lista de preços ao fornecedor em PDF?",o:["Fica colorido","Ele não vê fórmulas nem outras abas com custos","PDF é mais pesado","É obrigatório por lei"],c:1,e:"O PDF mostra só o que foi impresso, sem dados internos escondidos."},
 {p:"Planilha com muitas colunas imprime melhor em:",o:["Retrato","Paisagem","Tanto faz","Frente e verso"],c:1,e:"Paisagem é a folha deitada: cabe mais coluna."}]},
+{id:"bi1",m:"bi",t:"O que é BI e como ler um painel",min:12,
+ex:`<p><b>BI</b> (Business Intelligence, ou inteligência de negócios) é transformar os dados da empresa em painéis para decidir melhor. O programa mais comum é o <b>Power BI</b>, da Microsoft. Confirme no trabalho se é ele que a sua empresa usa.</p>
+<ul><li><b>Relatório</b>: uma ou mais páginas com gráficos, tabelas e números.</li>
+<li><b>Painel (dashboard)</b>: uma tela de resumo com os números principais.</li>
+<li><b>KPI ou indicador</b>: número que mostra se está indo bem, como vendas do mês, ticket médio (vendas ÷ número de compras) e % da meta.</li>
+<li><b>Filtro / segmentação de dados</b>: botões para escolher mês, loja ou vendedor. O painel inteiro se ajusta.</li></ul>
+<p>Para ler: olhe primeiro o título e o período filtrado, depois os números grandes, depois os gráficos. Clicar numa barra costuma filtrar os outros gráficos; clique de novo para voltar.</p>`,
+st:["Peça para ver o painel que a loja usa e pergunte o que cada número significa.","Pergunte de onde vêm os dados e quando eles são atualizados.","Troque o filtro de mês e veja o que muda.","Anote os indicadores da sua loja na aba Minhas anotações."],
+loja:"O gerente pergunta como está a meta. Você abre o painel, confere se o filtro está no mês certo e na sua loja, e responde: 82% da meta, ticket médio de R$ 96.",
+q:[{p:"Antes de passar um número do painel ao gerente, o que conferir?",o:["A cor do gráfico","Os filtros: período e loja","O tamanho da tela","O nome do arquivo"],c:1,e:"Com o filtro errado, o número está certo para outra coisa: outro mês ou outra loja."},
+{p:"Ticket médio é:",o:["O preço do produto mais caro","Total vendido dividido pelo número de compras","O número de funcionários","O valor do aluguel"],c:1,e:"Mostra quanto cada compra rende em média."},
+{p:"Qual programa de BI da Microsoft é o mais comum?",o:["Power BI","Paint","Outlook","Teams"],c:0,e:"O Power BI cria e mostra relatórios e painéis."}]},
+{id:"bi2",m:"bi",t:"Preparar a planilha para o BI",min:14,
+ex:`<p>Muitas vezes a parte do assistente é <b>alimentar os dados</b>. Se a planilha está bagunçada, o painel mostra número errado.</p>
+<ul><li>Um cabeçalho só, na linha 1, sem células mescladas.</li>
+<li>Uma venda (ou um lançamento) por linha, sem linhas em branco nem linha de Total no meio ou no fim.</li>
+<li>Cada coluna com um tipo de dado: Data só com data, Valor só com número.</li>
+<li>Escrever sempre igual: "Pix" e "PIX " podem virar coisas diferentes.</li>
+<li>Formatar como Tabela (aula Organizar).</li>
+<li><b>Não mude</b> nome de coluna, aba ou arquivo, nem o lugar onde ele está salvo, sem avisar quem cuida do painel. A atualização pode quebrar.</li></ul>
+${S(["A","B","C","D"],[["Data","Vendedor","Pagamento","Valor"],["05/01/2027","Ana","Pix","120,00"],["05/01/2027","Bruno","Cartão","89,90"]])}`,
+st:["Pegue uma lista de vendas de treino com Data, Vendedor, Pagamento e Valor.","Apague linhas em branco e linhas de total.","Crie listas suspensas em Vendedor e Pagamento (Validação de Dados).","Formate como Tabela."],
+loja:"Alguém renomeou a coluna Valor para Vlr e a atualização do painel deu erro. Voltar o nome costuma resolver. Avise quem cuida do BI.",
+q:[{p:"Qual planilha está melhor para o BI?",o:["Com títulos e totais misturados nos dados","Um cabeçalho e um lançamento por linha","Com células mescladas","Uma cor para cada vendedor, sem coluna de vendedor"],c:1,e:"O BI lê linhas e colunas. Informação que só está na cor ele não entende."},
+{p:"Quer mudar o nome de uma coluna usada no painel. O que fazer?",o:["Mudar e não falar nada","Falar antes com quem cuida do painel","Apagar a coluna","Criar outro arquivo escondido"],c:1,e:"O painel procura a coluna pelo nome."},
+{p:"Escrever \"Cartão\", \"cartao\" e \"Cartão crédito\" para a mesma coisa:",o:["Não faz diferença","Pode separar em grupos diferentes no painel","Melhora o gráfico","Soma em dobro"],c:1,e:"Padronize com lista suspensa."}]},
+{id:"bi3",m:"bi",t:"Power BI Desktop: seu primeiro relatório",min:20,
+ex:`<p>O <b>Power BI Desktop</b> é gratuito e roda no Windows. No trabalho, instale só se o responsável autorizar. Os nomes dos botões podem mudar um pouco entre versões.</p>
+<ol><li><b>Obter dados</b> > Pasta de trabalho do Excel, escolha o arquivo e marque a tabela.</li>
+<li><b>Transformar dados</b> abre o Power Query, para limpar (tipo da coluna, remover linhas vazias). Depois, Fechar e Aplicar. Se não precisar limpar, clique em Carregar.</li>
+<li>No painel <b>Visualizações</b>, escolha o gráfico de colunas e arraste Vendedor para o eixo X e Valor para o eixo Y.</li>
+<li>Adicione um <b>Cartão</b> com a soma de Valor e uma <b>Segmentação de dados</b> com a Data.</li>
+<li><b>Atualizar</b> (Página Inicial) busca de novo os dados da planilha.</li></ol>
+<p><b>Publicar</b> manda o relatório para o Power BI na internet. Compartilhar costuma exigir licença paga, e publicar é coisa para fazer só com autorização.</p>`,
+st:["Abra o Power BI Desktop e use a planilha de treino da aula anterior.","Obter dados > Excel e carregue a tabela.","Crie um gráfico de vendas por vendedor.","Adicione um cartão com o total e um filtro de data.","Inclua uma venda na planilha, salve e clique em Atualizar."],
+loja:"Treine em casa com dados inventados. Nunca leve dados reais de clientes ou vendas para o computador pessoal.",
+q:[{p:"Para trazer uma planilha para o Power BI, use:",o:["Obter dados","Imprimir","Mala direta","Congelar Painéis"],c:0,e:"Obter dados conecta o relatório ao arquivo."},
+{p:"Você mudou a planilha e o relatório não mudou. O que falta?",o:["Desligar o PC","Salvar a planilha e clicar em Atualizar","Apagar o gráfico","Mudar a cor"],c:1,e:"O Power BI Desktop mostra os dados da última atualização."},
+{p:"O que é o Power Query (Transformar dados)?",o:["Um e-mail","A área para limpar e ajustar os dados","Um tipo de gráfico","A lixeira"],c:1,e:"Nele você ajusta tipos e remove sujeira sem mexer na planilha original."}]},
+{id:"bi4",m:"bi",t:"Medidas simples e erros comuns",min:15,
+ex:`<p><b>Medida</b> é uma conta que o Power BI refaz conforme o filtro. Ela usa a linguagem <b>DAX</b>, com nomes em inglês. Para um assistente, basta reconhecer e testar as básicas. Clique em <b>Nova medida</b>:</p>
+<ul><li><code>Total Vendas = SUM(Vendas[Valor])</code></li>
+<li><code>Qtd Vendas = COUNTROWS(Vendas)</code></li>
+<li><code>Ticket Médio = DIVIDE([Total Vendas], [Qtd Vendas])</code></li></ul>
+<p><code>Vendas</code> é o nome da tabela. Se a sua tiver outro nome, troque. O separador costuma ser vírgula.</p>
+<p><b>Número estranho no painel?</b> Confira nesta ordem: filtros ligados, data da última atualização, lançamento repetido ou faltando na planilha, valor digitado como texto. Se continuar, avise quem cuida do BI com um print.</p>`,
+st:["No relatório de treino, crie a medida Total Vendas.","Crie Qtd Vendas e Ticket Médio.","Mostre cada uma em um cartão.","Mude o filtro de data e veja os três mudarem."],
+loja:"O painel mostra o dobro das vendas de sábado. Na planilha, o dia foi colado duas vezes. Apague a repetição, salve e atualize (ou peça a atualização).",
+q:[{p:"O que SUM(Vendas[Valor]) faz?",o:["Conta as linhas","Soma a coluna Valor da tabela Vendas","Apaga valores","Faz a média"],c:1,e:"SUM soma. COUNTROWS conta linhas."},
+{p:"O painel mostra um valor muito alto. Primeira coisa a fazer:",o:["Passar o número assim mesmo","Conferir filtros e atualização","Excluir o painel","Mudar o gráfico para pizza"],c:1,e:"Comece pelo mais simples: filtro, atualização e depois os dados."},
+{p:"Ticket Médio com DIVIDE é:",o:["Total Vendas dividido por Qtd Vendas","Qtd vezes Total","Total menos Qtd","O maior valor"],c:0,e:"DIVIDE também evita erro quando a divisão é por zero."}]},
 {id:"wd1",m:"wd",t:"Word básico: digitar, formatar e salvar",min:12,
 ex:`<p>No Word você escreve como num caderno, mas com poder de formatar.</p>
 <ul><li><b>Selecionar</b>: clique e arraste. Duplo clique seleciona uma palavra, três cliques um parágrafo. <span class="kbd">Ctrl + T</span> seleciona tudo (em inglês, <span class="kbd">Ctrl + A</span>).</li>
@@ -438,14 +490,14 @@ const WEEKS=[
  {t:"Porcentagem e comissão",d:"Monte uma planilha de comissão com taxa fixa em $F$1 e uma de descontos.",l:["xl4"]},
  {t:"A planilha que decide",d:"Planilha de estoque com Mínimo e coluna Situação (SE) mais contagem (CONT.SE).",l:["xl5"]},
  {t:"Buscar com PROCV",d:"Planilha de pedido que traz nome e preço pelo código.",l:["xl6"]},
- {t:"Organizar e resumir",d:"Pegue uma lista grande (50+ linhas), formate como tabela, filtre e faça uma tabela dinâmica com gráfico.",l:["xl7","xl8"]},
- {t:"Imprimir e Word básico",d:"Imprima em PDF uma planilha em 1 página. Escreva um aviso simples no Word.",l:["xl9","wd1"]},
+ {t:"Organizar e resumir",d:"Pegue uma lista grande (50+ linhas), formate como tabela, filtre e faça uma tabela dinâmica com gráfico.",l:["xl7","xl8","bi1"]},
+ {t:"Imprimir e Word básico",d:"Imprima em PDF uma planilha em 1 página. Escreva um aviso simples no Word.",l:["xl9","wd1","bi2"]},
  {t:"Documentos da loja",d:"Crie seu MODELO de comunicado com cabeçalho e salve em PDF. Teste o Substituir.",l:["wd2","wd3"]},
- {t:"E-mail e agenda",d:"Escreva 3 e-mails de treino (fornecedor, contador, gerente). Crie pastas e um lembrete de vencimento.",l:["ol1","ol2"]},
- {t:"Rotinas da loja",d:"Monte os 3 arquivos que você vai usar: caixa, estoque e contas a pagar.",l:["rot1","rot2","rot3","pp1"]},
+ {t:"E-mail e agenda",d:"Escreva 3 e-mails de treino (fornecedor, contador, gerente). Crie pastas e um lembrete de vencimento.",l:["ol1","ol2","bi3"]},
+ {t:"Rotinas da loja",d:"Monte os 3 arquivos que você vai usar: caixa, estoque e contas a pagar.",l:["rot1","rot2","rot3","pp1","bi4"]},
  {t:"Revisão e simulado",d:"Faça o simulado até acertar 8 de 10. Refaça as aulas com nota baixa.",l:[]}
 ];
-const JOB=[["Estoque","Entradas, saídas, contagem e o que precisa repor."],["Notas fiscais","Conferir o que chegou com o pedido e lançar."],["Caixa","Fechamento do dia, sangrias, diferenças."],["Contas","Boletos, vencimentos, contas a pagar e receber."],["Relatórios","Vendas do mês, por vendedor, por forma de pagamento."],["Pessoas","Escala, folgas, ponto, documentos de funcionários."],["Comunicação","E-mail com fornecedores, contador e gerência."],["Documentos","Avisos, comunicados, declarações, arquivo organizado."]];
+const JOB=[["Estoque","Entradas, saídas, contagem e o que precisa repor."],["Notas fiscais","Conferir o que chegou com o pedido e lançar."],["Caixa","Fechamento do dia, sangrias, diferenças."],["Contas","Boletos, vencimentos, contas a pagar e receber."],["Relatórios","Vendas do mês, por vendedor, por forma de pagamento. Painéis de BI."],["Pessoas","Escala, folgas, ponto, documentos de funcionários."],["Comunicação","E-mail com fornecedores, contador e gerência."],["Documentos","Avisos, comunicados, declarações, arquivo organizado."]];
 const KEYS=[
  ["Qualquer programa",[["Ctrl + C / V / X","Copiar, colar, recortar"],["Ctrl + Z","Desfazer"],["Ctrl + Y","Refazer"],["Alt + Tab","Trocar de janela"],["Windows + E","Abrir pastas"],["Windows + L","Bloquear o computador"],["Windows + Shift + S","Print de um pedaço da tela"],["Windows + V","Histórico do que você copiou"],["Ctrl + P","Imprimir"]]],
  ["Office em português",[["Ctrl + B","Salvar"],["F12","Salvar como"],["Ctrl + N","Negrito"],["Ctrl + I","Itálico"],["Ctrl + S","Sublinhado"],["Ctrl + T","Selecionar tudo"],["Ctrl + L","Localizar"],["Ctrl + U","Substituir"],["Ctrl + O","Novo arquivo"],["Ctrl + A","Abrir arquivo"]]],

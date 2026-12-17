@@ -1,6 +1,6 @@
 // Modo offline do Office na loja.
 // Ao mudar qualquer arquivo do app, aumente o número da versão abaixo.
-const VERSAO = "office-na-loja-v1";
+const VERSAO = "office-na-loja-v2";
 const ARQUIVOS = [
   "./",
   "./index.html",
